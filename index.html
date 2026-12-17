@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Журнал 11 мс" />
+  <title>Журнал старосты 11 мс</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M21 16h16l10 10v22a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 32h16M24 40h12' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=-sdmv71NhUe5OTD6iCL3KaGadDulkCZnGjlezrNV6q_t0IrEaY8AX0EaY7fRuMsFPJmGgawIVC2t3broF7Rax39Vf9gVfCyJE2mw5N6Xe7ffUipuhAsZ37CnoYdw8d0vLg-0hz-s_yf5e44AVjwcyglTd7xhto3ZlQtYfBBvXvMbcSCBDgh4CT4ushkKx3rQ0ZeiaIoHCkVnW7Fs_9oL14wFxCAwhQlogRWfb2DaX89uxjdOjnRk0kQSxW9djXR_n_CgE0rP1-b9uzwcYnbN4Gy06hUXOnwianH8k4Uw5qSoU8sCXB1M1XbVScJizhWNIUne_ttXEGXCCKWNaoAusg" charset="UTF-8"></script><style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --teal: #0f766e;
+      --teal-hover: #0d625b;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --emerald-bg: #ecfdf5;
+      --emerald-text: #047857;
+      --emerald-border: #a7f3d0;
+      --blue-bg: #eff6ff;
+      --blue-text: #1d4ed8;
+      --blue-border: #bfdbfe;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 12px 30px -6px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Cloud Status Pill */
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .sync-pill:hover { border-color: var(--border-strong); }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .sync-pill.synced {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+    }
+    .sync-pill.synced .sync-dot { background: #10b981; }
+    .sync-pill.syncing {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+    .sync-pill.syncing .sync-dot { background: #3b82f6; }
+    .sync-pill.error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .sync-pill.error .sync-dot { background: var(--danger); }
+
+    /* Clean Underline Tabs */
+    .nav-tabs {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 10px 2px 12px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Bottom Mobile Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .mobile-nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .mobile-nav-btn svg { width: 20px; height: 20px; }
+    .mobile-nav-btn.active { color: var(--teal); background: var(--teal-soft); }
+
+    /* Container */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--text);
+    }
+
+    /* Week Control Panel (Matching v1 Screenshot) */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: #f1f5f9; border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-pill-gray {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+      color: var(--text-secondary);
+      border-radius: 10px;
+    }
+    .btn-pill-gray:hover { background: #e2e8f0; }
+
+    .btn-pill-mint {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+      border-radius: 10px;
+    }
+    .btn-pill-mint:hover { background: #d1fae5; }
+
+    .btn-pill-blue {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-text);
+      border-radius: 10px;
+    }
+    .btn-pill-blue:hover { background: #dbeafe; }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+      border-radius: 11px;
+      padding: 9px 18px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .btn-teal:hover { background: var(--teal-hover); border-color: var(--teal-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger:hover { background: #fee2e2; }
+
+    .btn-trash-circle {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-trash-circle:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Inputs & Selects */
+    select, input[type="text"], input[type="password"], input[type="number"], textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    select.week-dropdown {
+      min-width: 260px;
+      height: 38px;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border-color: var(--border-strong);
+    }
+    textarea { width: 100%; resize: vertical; }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .badge-teal { background: var(--emerald-bg); color: var(--emerald-text); border-color: var(--emerald-border); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+
+    .hint { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+    .alert {
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .alert-teal { background: var(--teal-soft); border-color: var(--teal-border); color: #115e59; }
+    .alert-blue { background: var(--blue-bg); border-color: var(--blue-border); color: #1e40af; }
+
+    /* Desktop Weekly Table (Sleek borderless-vertical style matching screenshot) */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.journal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.journal-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    table.journal-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    table.journal-table tbody tr:last-child td { border-bottom: none; }
+    table.journal-table tr.day-start td {
+      border-top: 1.5px solid #cbd5e1;
+    }
+    table.journal-table tbody tr:first-child td { border-top: none; }
+    table.journal-table tbody tr:hover td { background: #fafcff; }
+
+    .date-cell {
+      width: 96px;
+      white-space: nowrap;
+      vertical-align: top !important;
+    }
+    .date-main {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .day-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+    .subj-cell {
+      font-weight: 700;
+      color: var(--text);
+      min-width: 200px;
+      line-height: 1.35;
+    }
+    .hours-cell {
+      text-align: center !important;
+      font-weight: 700;
+      font-size: 14.5px;
+      width: 72px;
+      color: var(--text);
+    }
+    .teacher-cell {
+      color: var(--text-secondary);
+      width: 190px;
+      line-height: 1.35;
+    }
+    .abs-cell {
+      min-width: 240px;
+      cursor: pointer;
+    }
+    .abs-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .abs-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #e2e8f0;
+      transition: background 0.12s;
+    }
+    .abs-chip:hover { background: #e2e8f0; }
+    .abs-chip .r-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .abs-chip.type-N {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+    .abs-chip.type-N .r-tag { color: var(--danger); }
+    .abs-empty {
+      color: #94a3b8;
+      font-size: 13.5px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .abs-cell:hover .abs-empty {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .icon-act {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.12s;
+    }
+    .icon-act:hover { background: #f1f5f9; color: var(--text); }
+    .icon-act.del:hover { background: var(--danger-soft); color: var(--danger); }
+    .icon-act:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+
+    /* Cards View (used on mobile OR when user toggles "Карточки") */
+    .cards-view { display: none; }
+    .cards-view.force-show { display: block; }
+    .table-view.force-hide { display: none; }
+
+    .day-group { margin-bottom: 18px; }
+    .day-header-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 8px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+    .lesson-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .lesson-subject { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+    .lesson-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .lesson-abs-box {
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed var(--border-strong);
+      cursor: pointer;
+    }
+    .lesson-abs-box:active { background: var(--teal-soft); border-color: var(--teal); }
+    .lesson-card-foot {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Monthly Vedamasc Table */
+    .ved-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table.ved-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.ved-table th, table.ved-table td {
+      border: 1px solid var(--border-strong);
+      padding: 5px 3px;
+      text-align: center;
+      min-width: 24px;
+    }
+    table.ved-table th { background: #f8fafc; font-weight: 700; color: var(--text-secondary); }
+    table.ved-table td.name-col, table.ved-table th.name-col {
+      text-align: left;
+      padding: 6px 10px;
+      min-width: 155px;
+      white-space: nowrap;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+    table.ved-table th.name-col { background: #f8fafc; z-index: 3; }
+    table.ved-table td.day-cell { cursor: pointer; font-weight: 700; }
+    table.ved-table td.day-cell:hover { background: var(--teal-soft); }
+    table.ved-table td.has-N { background: var(--danger-soft); color: #b91c1c; }
+    table.ved-table td.has-U { background: var(--teal-soft); color: var(--teal); }
+    table.ved-table td.has-mix { background: var(--amber-bg); color: var(--amber-text); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { font-weight: 700; font-size: 16px; margin: 0; }
+    .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .modal-body { padding: 15px 18px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+
+    /* Student Picker Row */
+    .student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      background: var(--surface);
+      gap: 8px;
+    }
+    .student-row.is-absent-U { background: var(--teal-soft); border-color: var(--teal-border); }
+    .student-row.is-absent-N { background: var(--danger-soft); border-color: var(--danger-border); }
+    .student-name-btn {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      padding: 2px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+    .is-absent-U .status-dot { background: var(--teal); }
+    .is-absent-N .status-dot { background: var(--danger); }
+
+    .reason-toggle {
+      display: inline-flex;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .reason-btn {
+      border: none;
+      background: var(--surface);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .reason-btn.active-P { background: var(--emerald-bg); color: var(--emerald-text); }
+    .reason-btn.active-U { background: var(--teal); color: #fff; }
+    .reason-btn.active-N { background: var(--danger); color: #fff; }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+    /* Settings Subgroup Chips */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 5px;
+      border-radius: 6px;
+    }
+    .check-item:hover { background: #e2e8f0; }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      background: #f8fafc;
+      transition: all 0.15s;
+    }
+    .dropzone:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #print-area { display: none; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-tabs { display: none; }
+      .mobile-nav { display: grid; }
+      .topbar { padding: 10px 14px; }
+      .brand-sub { display: none; }
+      .container { padding: 12px; }
+      .control-panel { padding: 14px; }
+      select.week-dropdown { min-width: 190px; flex: 1; }
+      .toast { bottom: 78px; }
+      .table-view:not(.force-show) { display: none; }
+      .cards-view:not(.force-hide) { display: block; }
+    }
+
+    /* ======================================================================
+       PRINT STYLES — NO DAY SPLITS, NO BROKEN DATES, CRISP A4 LAYOUT
+       ====================================================================== */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: "Times New Roman", Times, Georgia, serif !important;
+      }
+      .app-header, .mobile-nav, .container, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100%;
+      }
+
+      /* WEEKLY PRINT */
+      .print-doc-weekly {
+        font-size: 10.5pt;
+        line-height: 1.25;
+      }
+      .print-header-weekly {
+        text-align: center;
+        margin-bottom: 9pt;
+      }
+      .print-header-weekly h1 {
+        font-size: 12.5pt;
+        margin: 0 0 2pt 0;
+        font-weight: bold;
+      }
+      .print-header-weekly p {
+        font-size: 10.5pt;
+        margin: 0;
+      }
+      table.print-weekly-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      table.print-weekly-table thead {
+        display: table-header-group;
+      }
+      /* CRITICAL: Each day has its own <tbody> that NEVER splits across pages! */
+      table.print-weekly-table tbody.day-tbody {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      table.print-weekly-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      table.print-weekly-table th,
+      table.print-weekly-table td {
+        border: 0.9pt solid #000;
+        padding: 4pt 5pt;
+        vertical-align: middle;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+      table.print-weekly-table th {
+        font-weight: bold;
+        text-align: center;
+        background: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-size: 9.5pt;
+      }
+      table.print-weekly-table td {
+        min-height: 22pt;
+        height: 22pt;
+        font-size: 10pt;
+      }
+      table.print-weekly-table tbody.day-tbody tr:first-child td {
+        border-top: 1.5pt solid #000;
+      }
+      .col-date {
+        width: 13.5%;
+        text-align: center;
+        font-weight: bold;
+        white-space: nowrap !important;
+        font-size: 9.5pt !important;
+      }
+      .col-subj { width: 27.5%; text-align: left; }
+      .col-hrs  { width: 7.5%; text-align: center; white-space: nowrap; }
+      .col-tchr { width: 18.5%; text-align: left; }
+      .col-abs  { width: 22%; text-align: left; }
+      .col-sign { width: 11%; text-align: center; }
+
+      /* MONTHLY VEDAMASC PRINT */
+      .print-doc-ved {
+        font-size: 9pt;
+        line-height: 1.2;
+      }
+      .ved-print-head {
+        text-align: center;
+        margin-bottom: 8pt;
+      }
+      .ved-print-head .v-title { font-size: 12pt; font-weight: bold; letter-spacing: 0.5pt; }
+      .ved-print-head .v-sub { font-size: 10pt; margin: 2pt 0; }
+      .ved-print-head .v-meta { font-size: 10pt; margin-top: 4pt; }
+      .ved-u {
+        display: inline-block;
+        border-bottom: 0.7pt solid #000;
+        padding: 0 8pt;
+        font-weight: bold;
+      }
+      table.print-ved-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      table.print-ved-table thead { display: table-header-group; }
+      table.print-ved-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      table.print-ved-table th,
+      table.print-ved-table td {
+        border: 0.7pt solid #000;
+        padding: 2pt 1.5pt;
+        text-align: center;
+        font-size: 8.5pt;
+        height: 15.5pt;
+      }
+      table.print-ved-table th.v-num { width: 2.8%; }
+      table.print-ved-table th.v-fio { width: 17.2%; }
+      table.print-ved-table td.v-fio {
+        text-align: left;
+        padding-left: 4pt;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      table.print-ved-table th.v-day { width: 2.25%; font-size: 7.5pt; }
+      table.print-ved-table th.v-tot { width: 5.1%; font-size: 7.5pt; }
+      .ved-print-footer {
+        margin-top: 12pt;
+        font-size: 10.5pt;
+        line-height: 1.8;
+      }
+      .ved-sign-line {
+        display: inline-block;
+        border-bottom: 0.7pt solid #000;
+        min-width: 240pt;
+        padding: 0 6pt;
+      }
+    }
+  </style>
+  <style id="dynamic-page-style">@page { size: A4 portrait; margin: 11mm 10mm 11mm 16mm; }</style>
+</head>
+<body>
+
+  <!-- TOP HEADER & CLEAN TABS -->
+  <header class="app-header">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="brand-title-text">Журнал старосты 11 мс</div>
+          <div class="brand-sub">Гродненский государственный медицинский колледж</div>
+        </div>
+      </div>
+      <button class="sync-pill" id="sync-status-btn" onclick="handleSyncPillClick()" title="Статус синхронизации">
+        <span class="sync-dot"></span>
+        <span id="sync-status-text">Локально</span>
+      </button>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="week" onclick="switchTab('week')">Журнал недели</button>
+      <button class="nav-tab" data-tab="import" onclick="switchTab('import')">Загрузить PDF</button>
+      <button class="nav-tab" data-tab="month" onclick="switchTab('month')">Ведомость (Месяц)</button>
+      <button class="nav-tab" data-tab="settings" onclick="switchTab('settings')">Настройки и группа</button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- TAB 1: WEEKLY JOURNAL -->
+    <section id="tab-week" class="tab-panel active">
+      <div class="control-panel">
+        <div class="control-row">
+          <div class="control-group">
+            <select id="week-select" class="week-dropdown" onchange="selectWeek(this.value)"></select>
+            <button class="btn-trash-circle" onclick="deleteCurrentWeek()" title="Удалить текущую неделю">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                <line x1="10" y1="11" x2="10" y2="17"/>
+                <line x1="14" y1="11" x2="14" y2="17"/>
+              </svg>
+            </button>
+            <button class="btn btn-sm" onclick="openNewWeekModal()" title="Создать пустую неделю">+ Неделя</button>
+          </div>
+          <div class="control-group">
+            <button class="btn btn-pill-gray" id="btn-toggle-view" onclick="toggleWeekViewMode()">Карточки</button>
+            <button class="btn btn-pill-mint" onclick="openAddLessonModal()">+ Пара</button>
+            <button class="btn btn-pill-blue" onclick="switchTab('import')">+ PDF</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group" style="gap:16px;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="chk-print-header" checked onchange="togglePrintHeaderInline(this.checked)" />
+              <span>Печатать заголовок недели сверху</span>
+            </label>
+            <span id="week-stats-text" style="font-size:12.5px;color:var(--text-muted);"></span>
+          </div>
+          <button class="btn btn-teal" onclick="printWeekly()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Печать недели (A4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Table View -->
+      <div class="table-view" id="week-table-view">
+        <div class="table-card">
+          <div class="table-wrap">
+            <table class="journal-table">
+              <thead>
+                <tr>
+                  <th style="width:96px;">Дата</th>
+                  <th>Учебный предмет</th>
+                  <th style="width:72px;text-align:center;">Часы</th>
+                  <th style="width:190px;">Преподаватель</th>
+                  <th>Отсутствующие уч-ся</th>
+                  <th style="width:116px;text-align:right;">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="week-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div class="cards-view" id="week-cards-view"></div>
+    </section>
+
+    <!-- TAB 2: IMPORT SCHEDULE / PDF -->
+    <section id="tab-import" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Вставить расписание текстом с сайта колледжа</span>
+          <span class="badge badge-teal">Без ИИ • Мгновенно • 100% автономно</span>
+        </div>
+        <div class="alert alert-teal">
+          <b>Самый быстрый способ:</b> открой расписание группы <b>11 мс</b> на сайте колледжа, выдели страницу (<b>Ctrl+A</b> на ноутбуке или «Выбрать всё» на телефоне), скопируй и вставь ниже. Программа сама уберёт факультативы, кураторские и информчасы, посчитает часы по интервалам, оставит параллельные пары раздельными и определит подгруппы.
+        </div>
+        <textarea id="raw-schedule-text" rows="8" placeholder="Вставьте сюда скопированный текст со страницы расписания колледжа..."></textarea>
+        <div class="control-row" style="margin-top:12px;">
+          <div class="control-group">
+            <button class="btn btn-teal" onclick="parsePastedSchedule()">Разобрать расписание</button>
+            <button class="btn" onclick="document.getElementById('raw-schedule-text').value=''">Очистить</button>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-extra-hours" checked />
+            <span>Автоматически убирать факультативы, кураторские и информчасы</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Загрузить PDF-файл или скриншот расписания</span>
+          <span class="badge badge-blue">Через личный ключ Gemini API</span>
+        </div>
+        <p class="hint" style="margin-top:0;margin-bottom:12px;">
+          PDF с сайта колледжа сохраняется в виде картинок (jsPDF), поэтому для прямого чтения PDF вне чата нужен бесплатный ключ <b>Google AI Studio</b> (вводится один раз во вкладке «Настройки и группа»). Без ключа просто используй вставку текста выше.
+        </p>
+        <div class="dropzone">
+          <input type="file" id="pdf-file-input" accept=".pdf,image/*" onchange="handlePdfOrImageUpload(event)" />
+          <div id="pdf-upload-status" class="hint" style="margin-top:8px;">Выберите PDF-файл с сайта колледжа или скриншот</div>
+        </div>
+      </div>
+
+      <!-- Import Preview Card -->
+      <div class="card" id="import-preview-card" style="display:none;border-color:var(--teal);">
+        <div class="card-title">
+          <span>Предпросмотр распознанной недели</span>
+          <div class="control-group">
+            <button class="btn btn-teal" onclick="saveImportedWeek()">Сохранить неделю в журнал</button>
+            <button class="btn" onclick="cancelImportPreview()">Отмена</button>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Период недели</label>
+            <input type="text" id="import-week-label" placeholder="например, 14.12.2026 - 19.12.2026" />
+          </div>
+        </div>
+        <div class="table-wrap" style="border:1px solid var(--border);border-radius:10px;">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Предмет</th>
+                <th style="text-align:center;">Часы</th>
+                <th>Преподаватель</th>
+                <th>Подгруппа</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="import-preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MONTHLY VEDAMASC -->
+    <section id="tab-month" class="tab-panel">
+      <div class="control-panel">
+        <div class="control-row">
+          <div class="control-group">
+            <label style="font-weight:700;font-size:13.5px;color:var(--text-secondary);">Месяц:</label>
+            <select id="month-select" onchange="renderMonth()" style="font-weight:700;min-width:170px;"></select>
+            <label class="checkbox-label" style="margin-left:6px;">
+              <input type="checkbox" id="ved-pad-30" checked />
+              <span>Добивать бланк до 30 строк при печати</span>
+            </label>
+          </div>
+          <button class="btn btn-teal" onclick="printMonthly()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Печать ведомости (A4)
+          </button>
+        </div>
+      </div>
+
+      <div class="alert alert-teal">
+        В ведомость попадают <b>только учащиеся с пропусками (&gt; 0 ч.)</b> за выбранный месяц. Кликни по любой ячейке с числом, чтобы увидеть пары этого дня и быстро переключить причину <b>У / Н</b>.
+      </div>
+
+      <div class="card" style="padding:14px;">
+        <div class="control-row" style="margin-bottom:10px;">
+          <div style="font-weight:700;font-size:14px;" id="ved-summary-title">Ведомость</div>
+          <div class="control-group" style="gap:6px;">
+            <span class="badge badge-teal">Бирюзовый — У (уваж.)</span>
+            <span class="badge badge-red">Красный — Н (неуваж.)</span>
+            <span class="badge badge-amber">Жёлтый — У + Н</span>
+          </div>
+        </div>
+        <div class="ved-table-wrap">
+          <table class="ved-table" id="ved-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SETTINGS & GROUP -->
+    <section id="tab-settings" class="tab-panel">
+      <!-- Cloud Sync -->
+      <div class="card">
+        <div class="card-title">
+          <span>Облачная синхронизация (Телефон ↔ Ноутбук)</span>
+          <span class="badge badge-blue" id="cloud-badge">Локально</span>
+        </div>
+        <p class="hint" style="margin-top:0;margin-bottom:12px;">
+          Подключи бесплатную базу <b>Firebase Realtime Database</b> (Google) — отметки с телефона будут автоматически появляться на ноутбуке. Без облака данные сохраняются на устройстве, а переносить их можно файлом резервной копии ниже.
+        </p>
+        <div class="form-grid">
+          <div class="field">
+            <label>Адрес базы Firebase (Database URL)</label>
+            <input type="text" id="cfg-firebase-url" placeholder="https://zhurnal-11ms-default-rtdb.europe-west1.firebasedatabase.app" />
+          </div>
+          <div class="field">
+            <label>Секретный ключ-комната (латиница)</label>
+            <input type="text" id="cfg-firebase-secret" placeholder="например, artur_11ms_secret" />
+          </div>
+        </div>
+        <div class="control-row" style="margin-top:4px;">
+          <div class="control-group">
+            <button class="btn btn-teal" onclick="saveCloudConfig()">Сохранить и проверить</button>
+            <button class="btn" onclick="syncPull(true)">Загрузить из облака</button>
+            <button class="btn" onclick="syncPush(true)">Отправить в облако</button>
+          </div>
+          <button class="btn btn-pill-mint" onclick="copyMagicSetupLink()">Ссылка настройки для телефона</button>
+        </div>
+        <div id="cloud-test-msg" class="hint"></div>
+      </div>
+
+      <!-- Optional Gemini API Key -->
+      <div class="card">
+        <div class="card-title"><span>Ключ Gemini API (только для прямого чтения PDF)</span></div>
+        <div class="form-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>Google AI Studio API Key (хранится только в браузере)</label>
+            <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." />
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="saveGeneralSettings()">Сохранить ключ</button>
+        </div>
+      </div>
+
+      <!-- Print & Document Settings -->
+      <div class="card">
+        <div class="card-title"><span>Настройки печати и реквизиты ведомости</span></div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Группа</label>
+            <input type="text" id="cfg-group" />
+          </div>
+          <div class="field">
+            <label>Курс</label>
+            <input type="text" id="cfg-course" />
+          </div>
+          <div class="field">
+            <label>Специальность (в ведомости)</label>
+            <input type="text" id="cfg-specialty" />
+          </div>
+          <div class="field">
+            <label>Куратор учебной группы</label>
+            <input type="text" id="cfg-curator" />
+          </div>
+          <div class="field">
+            <label>Заведующий отделением</label>
+            <input type="text" id="cfg-head" />
+          </div>
+          <div class="field">
+            <label>Формат отсутствующих при печати недели</label>
+            <select id="cfg-print-name-mode">
+              <option value="surname">Только фамилии (как в тетради)</option>
+              <option value="initials">Фамилия И.О.</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Отступ слева под скоросшиватель (неделя)</label>
+            <select id="cfg-binding-margin">
+              <option value="16">Увеличенный (16 мм под дырокол)</option>
+              <option value="10">Обычный (10 мм)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-teal" onclick="saveGeneralSettings()">Сохранить настройки</button>
+      </div>
+
+      <!-- Students List -->
+      <div class="card">
+        <div class="card-title"><span>Список группы (по одному на строку)</span></div>
+        <textarea id="cfg-students" rows="8"></textarea>
+        <div style="margin-top:10px;">
+          <button class="btn btn-teal" onclick="saveStudentsList()">Обновить список группы</button>
+        </div>
+      </div>
+
+      <!-- Subgroups Editor -->
+      <div class="card">
+        <div class="card-title"><span>Состав подгрупп</span></div>
+        <div class="field">
+          <label>Выберите подгруппу:</label>
+          <select id="subgroup-edit-select" onchange="renderSubgroupEditor()"></select>
+        </div>
+        <div id="subgroup-check-grid" class="check-grid"></div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-teal" onclick="saveSubgroupEdit()">Сохранить состав подгруппы</button>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="card">
+        <div class="card-title"><span>Резервная копия (.json)</span></div>
+        <p class="hint" style="margin-top:0;margin-bottom:10px;">
+          Если не используешь Firebase, можно сохранять файл резервной копии, пересылать его себе в Telegram и импортировать на другом устройстве.
+        </p>
+        <div class="control-row">
+          <div class="control-group">
+            <button class="btn btn-pill-mint" onclick="exportBackup()">Экспорт (.json)</button>
+            <label class="btn" style="cursor:pointer;">
+              Импорт (.json)
+              <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+            </label>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="resetDemoData()">Сбросить к исходным 4 неделям</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" data-tab="week" onclick="switchTab('week')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Журнал</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="import" onclick="switchTab('import')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span>Загрузить</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="month" onclick="switchTab('month')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      <span>Ведомость</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Настройки</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: ABSENCE PICKER -->
+  <div class="modal-backdrop" id="modal-abs" onclick="if(event.target===this) closeModal('modal-abs')">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="abs-modal-title">Отсутствующие</h3>
+          <div class="modal-sub" id="abs-modal-sub"></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-abs')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;align-items:center;">
+          <input type="text" id="abs-search" placeholder="Поиск по фамилии..." oninput="renderAbsPickerList()" style="flex:1;min-width:160px;" />
+          <label class="checkbox-label">
+            <input type="checkbox" id="abs-show-all" onchange="renderAbsPickerList()" />
+            <span>Вся группа</span>
+          </label>
+        </div>
+        <div id="abs-picker-list"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="control-group">
+          <button class="btn btn-sm" onclick="copyAbsToWholeDay()" title="Скопировать отсутствующих на все пары этого дня с учётом подгрупп">На весь день</button>
+          <button class="btn btn-danger btn-sm" onclick="clearLessonAbs()">Очистить</button>
+        </div>
+        <button class="btn btn-teal" onclick="closeModal('modal-abs')">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT / ADD LESSON -->
+  <div class="modal-backdrop" id="modal-lesson" onclick="if(event.target===this) closeModal('modal-lesson')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="lesson-modal-title">Редактирование пары</h3>
+        <button class="btn btn-sm" onclick="closeModal('modal-lesson')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Дата (ДД.ММ.ГГГГ)</label>
+            <input type="text" id="edit-l-date" placeholder="14.12.2026" />
+          </div>
+          <div class="field">
+            <label>Кол-во учебных часов</label>
+            <input type="number" id="edit-l-hours" min="1" max="8" value="2" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Учебный предмет (полное название)</label>
+          <input type="text" id="edit-l-subject" placeholder="например, Математика" />
+        </div>
+        <div class="field">
+          <label>Преподаватель (если двое — через запятую)</label>
+          <input type="text" id="edit-l-teacher" placeholder="например, Хорощева Н.П." />
+        </div>
+        <div class="field">
+          <label>Подгруппа (для фильтра списка группы)</label>
+          <select id="edit-l-subgroup"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="btn-delete-lesson" onclick="deleteEditingLesson()">Удалить пару</button>
+        <div class="control-group">
+          <button class="btn" onclick="closeModal('modal-lesson')">Отмена</button>
+          <button class="btn btn-teal" onclick="saveEditingLesson()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW WEEK -->
+  <div class="modal-backdrop" id="modal-new-week" onclick="if(event.target===this) closeModal('modal-new-week')">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Создать новую неделю</h3>
+        <button class="btn btn-sm" onclick="closeModal('modal-new-week')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Период недели (например, 04.01.2027 - 09.01.2027)</label>
+          <input type="text" id="new-week-label" placeholder="04.01.2027 - 09.01.2027" />
+        </div>
+        <p class="hint">После создания можно добавить пары вручную или загрузить расписание во вкладке «Загрузить PDF».</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal('modal-new-week')">Отмена</button>
+        <button class="btn btn-teal" onclick="createEmptyWeek()">Создать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DAY DETAILS FROM VEDAMASC -->
+  <div class="modal-backdrop" id="modal-ved-day" onclick="if(event.target===this) closeModal('modal-ved-day')">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="ved-day-title">Пропуски за день</h3>
+          <div class="modal-sub" id="ved-day-sub"></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-ved-day')">✕</button>
+      </div>
+      <div class="modal-body" id="ved-day-body"></div>
+      <div class="modal-footer">
+        <div class="control-group">
+          <button class="btn btn-sm" onclick="setStudentDayReason('U')">Все У (уваж.)</button>
+          <button class="btn btn-danger btn-sm" onclick="setStudentDayReason('N')">Все Н (неуваж.)</button>
+        </div>
+        <button class="btn btn-teal" onclick="closeModal('modal-ved-day')">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT AREA -->
+  <div id="print-area"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. DEFAULT DATA (Group 11 мс, Subgroups, 4 Real Weeks of December 2026)
+   ========================================================================== */
+const STORAGE_KEY = 'zhurnal_11ms_data_v2';
+const CLOUD_CFG_KEY = 'zhurnal_11ms_cloud_cfg_v2';
+
+const DEFAULT_STUDENTS = [
+  "Адамчук М.И.", "Артемьев Н.А.", "Бахар А.Д.", "Варган У.Ю.", "Волынчик А.Н.",
+  "Дорошко П.А.", "Жиборт Е.Д.", "Кардаш А.С.", "Козел Е.И.", "Кулевич М.Г.",
+  "Лащевская А.Д.", "Ледник М.М.", "Лещук К.Е.", "Мисюк Д.В.", "Олешкевич Д.Д.",
+  "Подскребкина В.А.", "Попкович А.С.", "Починчик Д.А.", "Прокопова А.А.", "Родик А.П.",
+  "Рудая М.В.", "Сергей А.А.", "Тальчук Е.А.", "Телеш О.М.", "Хоха С.А.",
+  "Чеботарь Т.А.", "Шиколович Д.Ю."
+];
+
+const SUBGROUP_LABELS = {
+  "all": "Вся группа",
+  "info_1": "Информатика (1 подгруппа)",
+  "info_2": "Информатика (2 подгруппа)",
+  "lang_1": "Иностранный язык (1 подгруппа)",
+  "lang_2": "Иностранный язык (2 подгруппа)",
+  "lang_3": "Немецкий язык (3 подгруппа)",
+  "med": "Медицинская подготовка",
+  "dopr": "Допризывная подготовка"
+};
+
+const DEFAULT_SUBGROUPS = {
+  "info_1": [
+    "Адамчук М.И.", "Артемьев Н.А.", "Бахар А.Д.", "Варган У.Ю.", "Волынчик А.Н.",
+    "Дорошко П.А.", "Жиборт Е.Д.", "Кардаш А.С.", "Козел Е.И.", "Кулевич М.Г.",
+    "Лащевская А.Д.", "Ледник М.М.", "Лещук К.Е.", "Мисюк Д.В."
+  ],
+  "info_2": [
+    "Олешкевич Д.Д.", "Подскребкина В.А.", "Попкович А.С.", "Починчик Д.А.", "Прокопова А.А.",
+    "Родик А.П.", "Рудая М.В.", "Сергей А.А.", "Тальчук Е.А.", "Телеш О.М.",
+    "Хоха С.А.", "Чеботарь Т.А.", "Шиколович Д.Ю."
+  ],
+  "lang_1": [
+    "Адамчук М.И.", "Артемьев Н.А.", "Бахар А.Д.", "Дорошко П.А.", "Жиборт Е.Д.",
+    "Кардаш А.С.", "Козел Е.И.", "Лащевская А.Д.", "Ледник М.М.", "Лещук К.Е.",
+    "Олешкевич Д.Д."
+  ],
+  "lang_2": [
+    "Подскребкина В.А.", "Попкович А.С.", "Починчик Д.А.", "Прокопова А.А.", "Родик А.П.",
+    "Сергей А.А.", "Тальчук Е.А.", "Телеш О.М.", "Хоха С.А.", "Чеботарь Т.А.",
+    "Шиколович Д.Ю."
+  ],
+  "lang_3": [
+    "Варган У.Ю.", "Волынчик А.Н.", "Кулевич М.Г.", "Мисюк Д.В.", "Рудая М.В."
+  ],
+  "dopr": [
+    "Артемьев Н.А.", "Попкович А.С.", "Починчик Д.А."
+  ],
+  "med": [
+    "Адамчук М.И.", "Бахар А.Д.", "Варган У.Ю.", "Волынчик А.Н.", "Дорошко П.А.",
+    "Жиборт Е.Д.", "Кардаш А.С.", "Козел Е.И.", "Кулевич М.Г.", "Лащевская А.Д.",
+    "Ледник М.М.", "Лещук К.Е.", "Мисюк Д.В.", "Олешкевич Д.Д.", "Подскребкина В.А.",
+    "Прокопова А.А.", "Родик А.П.", "Рудая М.В.", "Сергей А.А.", "Тальчук Е.А.",
+    "Телеш О.М.", "Хоха С.А.", "Чеботарь Т.А.", "Шиколович Д.Ю."
+  ]
+};
+
+function makeLesson(id, date, subject, hours, teacher, subgroup = "all") {
+  return { id, date, subject, hours, teacher, subgroup, absences: {} };
+}
+
+function createInitialData() {
+  return {
+    updatedAt: Date.now(),
+    settings: {
+      group: "11 мс",
+      course: "1",
+      specialty: "Сестринское дело",
+      curator: "Мурыгина Оксана Станиславовна",
+      head: "Архипенко Ольга Викторовна",
+      printHeader: "yes",
+      bindingMargin: "16",
+      printNameMode: "surname"
+    },
+    students: [...DEFAULT_STUDENTS],
+    subgroups: JSON.parse(JSON.stringify(DEFAULT_SUBGROUPS)),
+    weeks: [
+      {
+        id: "w_2026_12_07",
+        label: "07.12.2026 - 12.12.2026",
+        lessons: [
+          makeLesson("l07_1", "07.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l07_2", "07.12.2026", "Белорусский язык", 2, "Куель О.В.", "all"),
+          makeLesson("l07_3", "07.12.2026", "Белорусская литература", 2, "Куель О.В.", "all"),
+          makeLesson("l07_4", "07.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+
+          makeLesson("l08_1", "08.12.2026", "Медицинская подготовка", 2, "Савицкая Л.М.", "med"),
+          makeLesson("l08_2", "08.12.2026", "Допризывная подготовка", 2, "Ивашко Р.Н.", "dopr"),
+          makeLesson("l08_3", "08.12.2026", "Биология", 2, "Амбражевич Я.С.", "all"),
+          makeLesson("l08_4", "08.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l08_5", "08.12.2026", "Иностранный язык (1 подгруппа)", 2, "Рогова Т.А.", "lang_1"),
+
+          makeLesson("l09_1", "09.12.2026", "Иностранный язык (немецкий) (3 подгруппа)", 2, "Пецевич Н.М.", "lang_3"),
+          makeLesson("l09_2", "09.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А.", "all"),
+          makeLesson("l09_3", "09.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+          makeLesson("l09_4", "09.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l09_5", "09.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+
+          makeLesson("l10_1", "10.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l10_2", "10.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l10_3", "10.12.2026", "Иностранный язык (2 подгруппа)", 2, "Рогова Т.А.", "lang_2"),
+
+          makeLesson("l11_1", "11.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+          makeLesson("l11_2", "11.12.2026", "Информатика (1 подгруппа)", 2, "Шило М.А.", "info_1"),
+          makeLesson("l11_3", "11.12.2026", "Информатика (2 подгруппа)", 2, "Миклашевич М.И.", "info_2"),
+          makeLesson("l11_4", "11.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l11_5", "11.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+
+          makeLesson("l12_1", "12.12.2026", "Иностранный язык (1 подгруппа)", 2, "Рогова Т.А.", "lang_1"),
+          makeLesson("l12_2", "12.12.2026", "Обществоведение", 2, "Гончар С.А.", "all"),
+          makeLesson("l12_3", "12.12.2026", "Иностранный язык (2 подгруппа)", 2, "Рогова Т.А.", "lang_2")
+        ]
+      },
+      {
+        id: "w_2026_12_14",
+        label: "14.12.2026 - 19.12.2026",
+        lessons: [
+          makeLesson("l14_1", "14.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l14_2", "14.12.2026", "Белорусский язык", 2, "Куель О.В.", "all"),
+          makeLesson("l14_3", "14.12.2026", "Биология", 2, "Амбражевич Я.С.", "all"),
+          makeLesson("l14_4", "14.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+
+          makeLesson("l15_1", "15.12.2026", "Медицинская подготовка", 2, "Савицкая Л.М.", "med"),
+          makeLesson("l15_2", "15.12.2026", "Допризывная подготовка", 2, "Ивашко Р.Н.", "dopr"),
+          makeLesson("l15_3", "15.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l15_4", "15.12.2026", "Обществоведение", 2, "Гончар С.А.", "all"),
+          makeLesson("l15_5", "15.12.2026", "География", 2, "Амбражевич Я.С.", "all"),
+
+          makeLesson("l16_1", "16.12.2026", "Иностранный язык (немецкий) (3 подгруппа)", 2, "Пецевич Н.М.", "lang_3"),
+          makeLesson("l16_2", "16.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А.", "all"),
+          makeLesson("l16_3", "16.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+          makeLesson("l16_4", "16.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l16_5", "16.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+
+          makeLesson("l17_1", "17.12.2026", "Иностранный язык (2 подгруппа)", 2, "Рогова Т.А.", "lang_2"),
+          makeLesson("l17_2", "17.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l17_3", "17.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l17_4", "17.12.2026", "Иностранный язык (1 подгруппа)", 2, "Рогова Т.А.", "lang_1"),
+
+          makeLesson("l18_1", "18.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+          makeLesson("l18_2", "18.12.2026", "Информатика (1 подгруппа)", 2, "Шило М.А.", "info_1"),
+          makeLesson("l18_3", "18.12.2026", "Информатика (2 подгруппа)", 2, "Миклашевич М.И.", "info_2"),
+          makeLesson("l18_4", "18.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l18_5", "18.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+
+          makeLesson("l19_1", "19.12.2026", "Информатика (1 подгруппа)", 2, "Шило М.А.", "info_1"),
+          makeLesson("l19_2", "19.12.2026", "Информатика (2 подгруппа)", 2, "Миклашевич М.И.", "info_2"),
+          makeLesson("l19_3", "19.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l19_4", "19.12.2026", "Белорусская литература", 2, "Куель О.В.", "all")
+        ]
+      },
+      {
+        id: "w_2026_12_21",
+        label: "21.12.2026 - 26.12.2026",
+        lessons: [
+          makeLesson("l21_1", "21.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l21_2", "21.12.2026", "Русский язык", 2, "Медушевская О.К.", "all"),
+          makeLesson("l21_3", "21.12.2026", "Русская литература", 2, "Медушевская О.К.", "all"),
+          makeLesson("l21_4", "21.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+
+          makeLesson("l22_1", "22.12.2026", "Медицинская подготовка", 2, "Савицкая Л.М.", "med"),
+          makeLesson("l22_2", "22.12.2026", "Допризывная подготовка", 2, "Ивашко Р.Н.", "dopr"),
+          makeLesson("l22_3", "22.12.2026", "Биология", 2, "Амбражевич Я.С.", "all"),
+          makeLesson("l22_4", "22.12.2026", "Белорусский язык", 2, "Куель О.В.", "all"),
+          makeLesson("l22_5", "22.12.2026", "Иностранный язык (2 подгруппа)", 2, "Рогова Т.А.", "lang_2"),
+
+          makeLesson("l23_1", "23.12.2026", "Иностранный язык (немецкий) (3 подгруппа)", 2, "Пецевич Н.М.", "lang_3"),
+          makeLesson("l23_2", "23.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А.", "all"),
+          makeLesson("l23_3", "23.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+          makeLesson("l23_4", "23.12.2026", "Биология", 2, "Амбражевич Я.С.", "all"),
+          makeLesson("l23_5", "23.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+
+          makeLesson("l24_1", "24.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+          makeLesson("l24_2", "24.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l24_3", "24.12.2026", "Химия", 2, "Яблковская В.Б.", "all"),
+          makeLesson("l24_4", "24.12.2026", "Иностранный язык (2 подгруппа)", 2, "Рогова Т.А.", "lang_2")
+        ]
+      },
+      {
+        id: "w_2026_12_28",
+        label: "28.12.2026 - 02.01.2027",
+        lessons: [
+          makeLesson("l28_1", "28.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А., Ивашко Р.Н.", "all"),
+          makeLesson("l28_2", "28.12.2026", "Белорусский язык", 2, "Куель О.В.", "all"),
+          makeLesson("l28_3", "28.12.2026", "Белорусская литература", 2, "Куель О.В.", "all"),
+          makeLesson("l28_4", "28.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+
+          makeLesson("l29_1", "29.12.2026", "Медицинская подготовка", 2, "Савицкая Л.М.", "med"),
+          makeLesson("l29_2", "29.12.2026", "Допризывная подготовка", 2, "Ивашко Р.Н.", "dopr"),
+          makeLesson("l29_3", "29.12.2026", "Русская литература", 2, "Медушевская О.К.", "all"),
+          makeLesson("l29_4", "29.12.2026", "Обществоведение", 2, "Гончар С.А.", "all"),
+          makeLesson("l29_5", "29.12.2026", "География", 2, "Амбражевич Я.С.", "all"),
+
+          makeLesson("l30_1", "30.12.2026", "Иностранный язык (немецкий) (3 подгруппа)", 2, "Пецевич Н.М.", "lang_3"),
+          makeLesson("l30_2", "30.12.2026", "Физическая культура и здоровье", 1, "Масько Д.А.", "all"),
+          makeLesson("l30_3", "30.12.2026", "История Беларуси в контексте всемирной истории", 1, "Гончар С.А.", "all"),
+          makeLesson("l30_4", "30.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l30_5", "30.12.2026", "Информатика (1 подгруппа)", 2, "Шило М.А.", "info_1"),
+          makeLesson("l30_6", "30.12.2026", "Информатика (2 подгруппа)", 2, "Миклашевич М.И.", "info_2"),
+
+          makeLesson("l31_1", "31.12.2026", "Физика", 2, "Миклашевич М.И.", "all"),
+          makeLesson("l31_2", "31.12.2026", "Математика", 2, "Хорощева Н.П.", "all"),
+          makeLesson("l31_3", "31.12.2026", "Биология", 2, "Амбражевич Я.С.", "all"),
+          makeLesson("l31_4", "31.12.2026", "Иностранный язык (1 подгруппа)", 2, "Рогова Т.А.", "lang_1")
+        ]
+      }
+    ]
+  };
+}
+
+/* ==========================================================================
+   2. APP STATE & CLOUD SYNC
+   ========================================================================== */
+let appData = null;
+let cloudCfg = { firebaseUrl: "", firebaseSecret: "", geminiKey: "" };
+let currentWeekId = null;
+let activeAbsLessonId = null;
+let editingLessonId = null;
+let pendingImportWeek = null;
+let activeVedDayCtx = null;
+let syncTimer = null;
+let hasUnsyncedChanges = false;
+let manualViewMode = null; // null (auto), 'table', 'cards'
+
+function loadState() {
+  try {
+    const rawCfg = localStorage.getItem(CLOUD_CFG_KEY);
+    if (rawCfg) cloudCfg = Object.assign({ firebaseUrl: "", firebaseSecret: "", geminiKey: "" }, JSON.parse(rawCfg));
+  } catch (e) {}
+
+  checkMagicSetupHash();
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      appData = JSON.parse(raw);
+    } else {
+      appData = createInitialData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+  } catch (e) {
+    appData = createInitialData();
+  }
+  if (!appData.settings) appData.settings = createInitialData().settings;
+  if (!appData.settings.printNameMode) appData.settings.printNameMode = 'surname';
+  if (!appData.weeks || !appData.weeks.length) appData.weeks = createInitialData().weeks;
+  currentWeekId = appData.weeks[1] ? appData.weeks[1].id : appData.weeks[0].id;
+}
+
+function saveState(triggerSync = true) {
+  appData.updatedAt = Date.now();
+  if (triggerSync) hasUnsyncedChanges = true;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch (e) {
+    showToast("Ошибка сохранения в память браузера");
+  }
+  if (triggerSync && isCloudConfigured()) {
+    scheduleSyncPush();
+  }
+}
+
+function saveCloudCfgLocal() {
+  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+}
+
+function isCloudConfigured() {
+  return Boolean(cloudCfg.firebaseUrl && cloudCfg.firebaseUrl.trim().startsWith('https://'));
+}
+
+function getFirebaseEndpoint() {
+  const base = cloudCfg.firebaseUrl.trim().replace(/\/+$/, '');
+  const rawSecret = (cloudCfg.firebaseSecret || 'default').trim().replace(/^zhurnal_/i, '');
+  const secret = rawSecret.replace(/[^a-zA-Z0-9_-]/g, '') || 'default';
+  return `${base}/zhurnal_${secret}.json`;
+}
+
+function unpackRemoteData(remote) {
+  if (!remote) return null;
+  if (typeof remote.payload === 'string') {
+    try {
+      const parsed = JSON.parse(remote.payload);
+      if (parsed && parsed.weeks) return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+  if (remote.weeks) return remote;
+  return null;
+}
+
+function setSyncStatus(state, text) {
+  const pill = document.getElementById('sync-status-btn');
+  const txt = document.getElementById('sync-status-text');
+  const badge = document.getElementById('cloud-badge');
+  pill.className = 'sync-pill ' + (state || '');
+  if (state === 'synced') {
+    txt.textContent = text || 'Облако синхр.';
+    if (badge) { badge.className = 'badge badge-teal'; badge.textContent = 'Подключено'; }
+  } else if (state === 'syncing') {
+    txt.textContent = text || 'Синхронизация…';
+  } else if (state === 'error') {
+    txt.textContent = text || 'Нет синхронизации';
+    if (badge) { badge.className = 'badge badge-red'; badge.textContent = 'Ошибка'; }
+  } else {
+    txt.textContent = text || 'Локально';
+    if (badge) { badge.className = 'badge badge-blue'; badge.textContent = 'Не настроено'; }
+  }
+}
+
+function scheduleSyncPush() {
+  setSyncStatus('syncing', 'Сохранение…');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncPush(false), 900);
+}
+
+async function syncPush(manual = false) {
+  if (!isCloudConfigured()) {
+    if (manual) showToast("Сначала укажите адрес Firebase во вкладке «Настройки и группа»");
+    return false;
+  }
+  setSyncStatus('syncing', 'Отправка…');
+  try {
+    // Wrap JSON in a string payload so student names with dots ("Попкович А.С.")
+    // never violate Firebase RTDB key restrictions and empty objects are preserved.
+    const envelope = {
+      updatedAt: appData.updatedAt || Date.now(),
+      payload: JSON.stringify(appData)
+    };
+    const res = await fetch(getFirebaseEndpoint(), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(envelope)
+    });
+    if (!res.ok) {
+      let detail = '';
+      try { detail = ' — ' + (await res.text()).slice(0, 120); } catch (e) {}
+      throw new Error('HTTP ' + res.status + detail);
+    }
+    hasUnsyncedChanges = false;
+    setSyncStatus('synced', 'Облако синхр.');
+    if (manual) showToast("Отметки сохранены в облаке");
+    return true;
+  } catch (err) {
+    hasUnsyncedChanges = true;
+    setSyncStatus('error', 'Нет синхронизации');
+    showToast("Ошибка отправки в Firebase: " + err.message);
+    return false;
+  }
+}
+
+async function syncPull(forceOverwrite = false) {
+  if (!isCloudConfigured()) {
+    if (forceOverwrite) showToast("Сначала укажите адрес Firebase во вкладке «Настройки и группа»");
+    return false;
+  }
+  setSyncStatus('syncing', 'Синхронизация…');
+  try {
+    const res = await fetch(getFirebaseEndpoint(), { method: 'GET', cache: 'no-store' });
+    if (!res.ok) {
+      let detail = '';
+      try { detail = ' — ' + (await res.text()).slice(0, 120); } catch (e) {}
+      throw new Error('HTTP ' + res.status + detail);
+    }
+    const rawRemote = await res.json();
+    const remote = unpackRemoteData(rawRemote);
+    if (!remote) {
+      if (forceOverwrite) showToast("В облаке пусто — отправляю текущие данные…");
+      return await syncPush(false);
+    }
+    const localTs = appData.updatedAt || 0;
+    const remoteTs = remote.updatedAt || 0;
+
+    if (forceOverwrite && localTs > remoteTs) {
+      const ok = confirm("На этом устройстве есть более новые отметки, которых нет в облаке. Заменить их старой версией из облака?");
+      if (!ok) {
+        return await syncPush(true);
+      }
+    }
+
+    if (forceOverwrite || remoteTs > localTs) {
+      appData = remote;
+      hasUnsyncedChanges = false;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      if (!appData.weeks.some(w => w.id === currentWeekId)) {
+        currentWeekId = appData.weeks[appData.weeks.length - 1].id;
+      }
+      renderAll();
+      setSyncStatus('synced', 'Облако синхр.');
+      if (forceOverwrite) showToast("Данные загружены из облака");
+    } else if (localTs > remoteTs || hasUnsyncedChanges) {
+      return await syncPush(false);
+    } else {
+      hasUnsyncedChanges = false;
+      setSyncStatus('synced', 'Облако синхр.');
+      if (forceOverwrite) showToast("Данные уже актуальны");
+    }
+    return true;
+  } catch (err) {
+    setSyncStatus('error', 'Офлайн');
+    if (forceOverwrite) showToast("Ошибка загрузки из Firebase: " + err.message);
+    return false;
+  }
+}
+
+function handleSyncPillClick() {
+  if (!isCloudConfigured()) {
+    switchTab('settings');
+    showToast("Подключите Firebase во вкладке «Настройки и группа»");
+    return;
+  }
+  const pill = document.getElementById('sync-status-btn');
+  if (hasUnsyncedChanges || pill.classList.contains('error')) {
+    // Retry pushing local edits instead of wiping them with older cloud data!
+    syncPush(true);
+  } else {
+    syncPull(false);
+  }
+}
+
+function checkMagicSetupHash() {
+  try {
+    if (window.location.hash && window.location.hash.startsWith('#setup=')) {
+      const encoded = window.location.hash.slice(7);
+      const jsonStr = decodeURIComponent(escape(atob(encoded)));
+      const parsed = JSON.parse(jsonStr);
+      if (parsed.firebaseUrl) cloudCfg.firebaseUrl = parsed.firebaseUrl;
+      if (parsed.firebaseSecret !== undefined) cloudCfg.firebaseSecret = parsed.firebaseSecret;
+      if (parsed.geminiKey !== undefined) cloudCfg.geminiKey = parsed.geminiKey;
+      saveCloudCfgLocal();
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      setTimeout(() => showToast("Настройки облака применены автоматически!"), 300);
+    }
+  } catch (e) {}
+}
+
+function copyMagicSetupLink() {
+  const urlVal = document.getElementById('cfg-firebase-url').value.trim();
+  const secVal = document.getElementById('cfg-firebase-secret').value.trim();
+  const gemVal = document.getElementById('cfg-gemini-key').value.trim();
+  if (!urlVal) { showToast("Сначала вставьте адрес базы Firebase"); return; }
+  cloudCfg.firebaseUrl = urlVal;
+  cloudCfg.firebaseSecret = secVal;
+  cloudCfg.geminiKey = gemVal;
+  saveCloudCfgLocal();
+  const payload = btoa(unescape(encodeURIComponent(JSON.stringify(cloudCfg))));
+  const baseUrl = window.location.origin + window.location.pathname;
+  if (window.location.protocol === 'file:') {
+    showToast("Ссылку нужно копировать после открытия сайта по адресу Netlify");
+    return;
+  }
+  const magic = `${baseUrl}#setup=${payload}`;
+  navigator.clipboard.writeText(magic).then(() => {
+    showToast("Ссылка скопирована! Отправьте её себе в Telegram и откройте на телефоне");
+  }).catch(() => {
+    prompt("Скопируйте эту ссылку и откройте на телефоне:", magic);
+  });
+}
+
+/* ==========================================================================
+   3. HELPERS
+   ========================================================================== */
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+  document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  if (tabId === 'month') renderMonth();
+  if (tabId === 'settings') renderSettings();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function parseRuDate(str) {
+  const m = String(str || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!m) return null;
+  return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+}
+
+function formatShortDate(str) {
+  const m = String(str || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+  if (!m) return str;
+  return `${m[1]}.${m[2]}.${m[3].slice(-2)}`;
+}
+
+const WEEKDAYS_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+const MONTHS_RU = [
+  'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+  'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+];
+const MONTHS_BY_GEN = [
+  'студзень', 'люты', 'сакавік', 'красавік', 'май', 'чэрвень',
+  'ліпень', 'жнівень', 'верасень', 'кастрычнік', 'лістапад', 'снежань'
+];
+
+function getWeekdayShort(dateStr) {
+  const d = parseRuDate(dateStr);
+  return d ? WEEKDAYS_SHORT[d.getDay()] : '';
+}
+
+function getCurrentWeek() {
+  return appData.weeks.find(w => w.id === currentWeekId) || appData.weeks[0];
+}
+
+function getStudentsForSubgroup(subKey) {
+  if (!subKey || subKey === 'all' || !appData.subgroups[subKey]) return appData.students;
+  const set = new Set(appData.subgroups[subKey]);
+  const list = appData.students.filter(s => set.has(s));
+  return list.length ? list : appData.students;
+}
+
+function formatPrintStudentName(fullShort) {
+  if (appData.settings.printNameMode === 'initials') return fullShort;
+  const parts = fullShort.trim().split(/\s+/);
+  const surname = parts[0] || fullShort;
+  const sameSurnameCount = appData.students.filter(s => s.split(/\s+/)[0] === surname).length;
+  return sameSurnameCount > 1 ? fullShort : surname;
+}
+
+function toggleWeekViewMode() {
+  const isSmall = window.innerWidth <= 768;
+  const currentEffective = manualViewMode || (isSmall ? 'cards' : 'table');
+  manualViewMode = currentEffective === 'table' ? 'cards' : 'table';
+  applyWeekViewMode();
+}
+
+function applyWeekViewMode() {
+  const tv = document.getElementById('week-table-view');
+  const cv = document.getElementById('week-cards-view');
+  const btn = document.getElementById('btn-toggle-view');
+  tv.classList.remove('force-show', 'force-hide');
+  cv.classList.remove('force-show', 'force-hide');
+  if (manualViewMode === 'cards') {
+    tv.classList.add('force-hide');
+    cv.classList.add('force-show');
+    btn.textContent = 'Таблица';
+  } else if (manualViewMode === 'table') {
+    tv.classList.add('force-show');
+    cv.classList.add('force-hide');
+    btn.textContent = 'Карточки';
+  } else {
+    btn.textContent = window.innerWidth <= 768 ? 'Таблица' : 'Карточки';
+  }
+}
+
+function togglePrintHeaderInline(checked) {
+  appData.settings.printHeader = checked ? 'yes' : 'no';
+  saveState();
+}
+
+/* ==========================================================================
+   4. RENDER WEEKLY JOURNAL
+   ========================================================================== */
+function renderWeekSelect() {
+  const sel = document.getElementById('week-select');
+  sel.innerHTML = appData.weeks.map(w =>
+    `<option value="${esc(w.id)}" ${w.id === currentWeekId ? 'selected' : ''}>${esc(w.label)} (${w.lessons.length} пар)</option>`
+  ).join('');
+}
+
+function selectWeek(id) {
+  currentWeekId = id;
+  renderWeek();
+}
+
+function renderWeek() {
+  renderWeekSelect();
+  const week = getCurrentWeek();
+  const tbody = document.getElementById('week-tbody');
+  const cardsWrap = document.getElementById('week-cards-view');
+
+  document.getElementById('brand-title-text').textContent = `Журнал старосты ${appData.settings.group || '11 мс'}`;
+  document.getElementById('chk-print-header').checked = appData.settings.printHeader !== 'no';
+
+  if (!week || !week.lessons.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-muted);">На этой неделе пока нет пар. Нажмите «+ Пара» или «+ PDF».</td></tr>`;
+    cardsWrap.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">На этой неделе пока нет пар.</div>`;
+    document.getElementById('week-stats-text').textContent = '';
+    return;
+  }
+
+  let totalHours = 0;
+  let totalAbsHours = 0;
+  let totalUnexcused = 0;
+  let lastDate = null;
+  let rowsHtml = '';
+  const daysMap = new Map();
+
+  week.lessons.forEach((l, idx) => {
+    totalHours += Number(l.hours) || 0;
+    const absEntries = Object.entries(l.absences || {});
+    absEntries.forEach(([, reason]) => {
+      totalAbsHours += Number(l.hours) || 0;
+      if (reason === 'N') totalUnexcused += Number(l.hours) || 0;
+    });
+
+    const isNewDay = l.date !== lastDate;
+    lastDate = l.date;
+
+    const absChipsHtml = absEntries.length
+      ? `<div class="abs-chips">${absEntries.map(([st, r]) =>
+          `<span class="abs-chip type-${r}">${esc(st)} <span class="r-tag">${r === 'N' ? 'Н' : 'У'}</span></span>`
+        ).join('')}</div>`
+      : `<span class="abs-empty">—</span>`;
+
+    rowsHtml += `
+      <tr class="${isNewDay ? 'day-start' : ''}">
+        <td class="date-cell">
+          ${isNewDay ? `<div class="date-main">${esc(formatShortDate(l.date))}</div><span class="day-sub">${esc(getWeekdayShort(l.date))}</span>` : ''}
+        </td>
+        <td class="subj-cell">${esc(l.subject)}</td>
+        <td class="hours-cell">${esc(l.hours)}</td>
+        <td class="teacher-cell">${esc(l.teacher)}</td>
+        <td class="abs-cell" onclick="openAbsPicker('${esc(l.id)}')">${absChipsHtml}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-act" onclick="moveLesson('${esc(l.id)}', -1)" title="Вверх" ${idx === 0 ? 'disabled' : ''}>▲</button>
+            <button class="icon-act" onclick="moveLesson('${esc(l.id)}', 1)" title="Вниз" ${idx === week.lessons.length - 1 ? 'disabled' : ''}>▼</button>
+            <button class="icon-act" onclick="openEditLessonModal('${esc(l.id)}')" title="Редактировать">✎</button>
+            <button class="icon-act del" onclick="quickDeleteLesson('${esc(l.id)}')" title="Удалить">✕</button>
+          </div>
+        </td>
+      </tr>
+    `;
+
+    if (!daysMap.has(l.date)) daysMap.set(l.date, []);
+    daysMap.get(l.date).push(l);
+  });
+
+  tbody.innerHTML = rowsHtml;
+
+  // Cards view
+  let cardsHtml = '';
+  daysMap.forEach((lessons, dateStr) => {
+    cardsHtml += `<div class="day-group">
+      <div class="day-header-mobile">
+        <span>${esc(dateStr)} (${esc(getWeekdayShort(dateStr))})</span>
+        <span class="badge">${lessons.length} пар</span>
+      </div>`;
+    lessons.forEach(l => {
+      const absEntries = Object.entries(l.absences || {});
+      const absChipsHtml = absEntries.length
+        ? `<div class="abs-chips">${absEntries.map(([st, r]) =>
+            `<span class="abs-chip type-${r}">${esc(st)} <span class="r-tag">${r === 'N' ? 'Н' : 'У'}</span></span>`
+          ).join('')}</div>`
+        : `<span class="abs-empty" style="padding:0;">Нажмите, чтобы отметить отсутствующих (—)</span>`;
+
+      cardsHtml += `
+        <div class="lesson-card">
+          <div class="lesson-card-top">
+            <div class="lesson-subject">${esc(l.subject)}</div>
+            <span class="badge badge-teal">${esc(l.hours)} ч.</span>
+          </div>
+          <div class="lesson-meta">
+            <span>${esc(l.teacher)}</span>
+            ${(l.subgroup && l.subgroup !== 'all') ? `<span class="badge">${esc(SUBGROUP_LABELS[l.subgroup] || l.subgroup)}</span>` : ''}
+          </div>
+          <div class="lesson-abs-box" onclick="openAbsPicker('${esc(l.id)}')">
+            ${absChipsHtml}
+          </div>
+          <div class="lesson-card-foot">
+            <button class="btn btn-sm" onclick="openEditLessonModal('${esc(l.id)}')">Изменить</button>
+          </div>
+        </div>
+      `;
+    });
+    cardsHtml += `</div>`;
+  });
+  cardsWrap.innerHTML = cardsHtml;
+
+  document.getElementById('week-stats-text').innerHTML =
+    `Часов: <b>${totalHours}</b> • Пропусков: <b>${totalAbsHours} ч.</b> (Н: <b style="color:${totalUnexcused ? 'var(--danger)' : 'inherit'};">${totalUnexcused} ч.</b>)`;
+}
+
+/* ==========================================================================
+   5. ABSENCE PICKER MODAL
+   ========================================================================== */
+function openAbsPicker(lessonId) {
+  activeAbsLessonId = lessonId;
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === lessonId);
+  if (!lesson) return;
+  document.getElementById('abs-modal-title').textContent = lesson.subject;
+  document.getElementById('abs-modal-sub').textContent =
+    `${lesson.date} • ${lesson.hours} ч. • ${lesson.teacher} • ${SUBGROUP_LABELS[lesson.subgroup] || 'Вся группа'}`;
+  document.getElementById('abs-search').value = '';
+  document.getElementById('abs-show-all').checked = (lesson.subgroup === 'all' || !lesson.subgroup);
+  renderAbsPickerList();
+  openModal('modal-abs');
+}
+
+function renderAbsPickerList() {
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!lesson) return;
+  const showAll = document.getElementById('abs-show-all').checked;
+  const q = document.getElementById('abs-search').value.trim().toLowerCase();
+  const baseList = showAll ? appData.students : getStudentsForSubgroup(lesson.subgroup);
+  const markedExtra = Object.keys(lesson.absences || {}).filter(s => !baseList.includes(s));
+  const combined = [...baseList, ...markedExtra].filter(s => !q || s.toLowerCase().includes(q));
+
+  const container = document.getElementById('abs-picker-list');
+  if (!combined.length) {
+    container.innerHTML = `<div class="hint" style="text-align:center;padding:16px;">Никого не найдено</div>`;
+    return;
+  }
+
+  container.innerHTML = combined.map(st => {
+    const reason = (lesson.absences && lesson.absences[st]) || null;
+    const rowCls = reason === 'U' ? 'is-absent-U' : (reason === 'N' ? 'is-absent-N' : '');
+    return `
+      <div class="student-row ${rowCls}">
+        <button class="student-name-btn" onclick="cycleStudentAbs('${esc(st)}')">
+          <span class="status-dot"></span>
+          <span>${esc(st)}</span>
+        </button>
+        <div class="reason-toggle">
+          <button class="reason-btn ${!reason ? 'active-P' : ''}" onclick="setStudentAbs('${esc(st)}', null)">Есть</button>
+          <button class="reason-btn ${reason === 'U' ? 'active-U' : ''}" onclick="setStudentAbs('${esc(st)}', 'U')">У</button>
+          <button class="reason-btn ${reason === 'N' ? 'active-N' : ''}" onclick="setStudentAbs('${esc(st)}', 'N')">Н</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function cycleStudentAbs(student) {
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!lesson) return;
+  if (!lesson.absences) lesson.absences = {};
+  const cur = lesson.absences[student] || null;
+  if (!cur) lesson.absences[student] = 'U';
+  else if (cur === 'U') lesson.absences[student] = 'N';
+  else delete lesson.absences[student];
+  saveState();
+  renderAbsPickerList();
+  renderWeek();
+}
+
+function setStudentAbs(student, reason) {
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!lesson) return;
+  if (!lesson.absences) lesson.absences = {};
+  if (!reason) delete lesson.absences[student];
+  else lesson.absences[student] = reason;
+  saveState();
+  renderAbsPickerList();
+  renderWeek();
+}
+
+function clearLessonAbs() {
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!lesson) return;
+  lesson.absences = {};
+  saveState();
+  renderAbsPickerList();
+  renderWeek();
+}
+
+function copyAbsToWholeDay() {
+  const week = getCurrentWeek();
+  const source = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!source) return;
+  const entries = Object.entries(source.absences || {});
+  if (!entries.length) {
+    showToast("Сначала отметьте хотя бы одного отсутствующего");
+    return;
+  }
+  let updatedCount = 0;
+  week.lessons.forEach(l => {
+    if (l.date === source.date && l.id !== source.id) {
+      const allowed = new Set(getStudentsForSubgroup(l.subgroup));
+      if (!l.absences) l.absences = {};
+      let touched = false;
+      entries.forEach(([st, reason]) => {
+        if (allowed.has(st)) {
+          l.absences[st] = reason;
+          touched = true;
+        }
+      });
+      if (touched) updatedCount++;
+    }
+  });
+  saveState();
+  renderWeek();
+  showToast(`Скопировано на ${updatedCount} др. пар(ы) этого дня (с учётом подгрупп)`);
+}
+
+/* ==========================================================================
+   6. LESSON & WEEK CRUD
+   ========================================================================== */
+function populateSubgroupSelect(selectId, selectedVal) {
+  const sel = document.getElementById(selectId);
+  sel.innerHTML = Object.entries(SUBGROUP_LABELS).map(([k, v]) =>
+    `<option value="${esc(k)}" ${k === selectedVal ? 'selected' : ''}>${esc(v)}</option>`
+  ).join('');
+}
+
+function openAddLessonModal() {
+  editingLessonId = null;
+  const week = getCurrentWeek();
+  const defaultDate = (week && week.lessons.length) ? week.lessons[week.lessons.length - 1].date : '';
+  document.getElementById('lesson-modal-title').textContent = 'Добавить пару';
+  document.getElementById('edit-l-date').value = defaultDate;
+  document.getElementById('edit-l-hours').value = 2;
+  document.getElementById('edit-l-subject').value = '';
+  document.getElementById('edit-l-teacher').value = '';
+  populateSubgroupSelect('edit-l-subgroup', 'all');
+  document.getElementById('btn-delete-lesson').style.display = 'none';
+  openModal('modal-lesson');
+}
+
+function openEditLessonModal(lessonId) {
+  editingLessonId = lessonId;
+  const week = getCurrentWeek();
+  const l = week.lessons.find(x => x.id === lessonId);
+  if (!l) return;
+  document.getElementById('lesson-modal-title').textContent = 'Редактировать пару';
+  document.getElementById('edit-l-date').value = l.date;
+  document.getElementById('edit-l-hours').value = l.hours;
+  document.getElementById('edit-l-subject').value = l.subject;
+  document.getElementById('edit-l-teacher').value = l.teacher;
+  populateSubgroupSelect('edit-l-subgroup', l.subgroup || 'all');
+  document.getElementById('btn-delete-lesson').style.display = 'inline-flex';
+  openModal('modal-lesson');
+}
+
+function saveEditingLesson() {
+  const date = document.getElementById('edit-l-date').value.trim();
+  const hours = Math.max(1, parseInt(document.getElementById('edit-l-hours').value, 10) || 2);
+  const subject = document.getElementById('edit-l-subject').value.trim();
+  const teacher = document.getElementById('edit-l-teacher').value.trim();
+  const subgroup = document.getElementById('edit-l-subgroup').value;
+  if (!date || !subject) { showToast("Укажите дату и предмет"); return; }
+
+  const week = getCurrentWeek();
+  if (editingLessonId) {
+    const l = week.lessons.find(x => x.id === editingLessonId);
+    if (l) { l.date = date; l.hours = hours; l.subject = subject; l.teacher = teacher; l.subgroup = subgroup; }
+  } else {
+    week.lessons.push(makeLesson('l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), date, subject, hours, teacher, subgroup));
+  }
+  saveState();
+  closeModal('modal-lesson');
+  renderWeek();
+}
+
+function deleteEditingLesson() {
+  if (!editingLessonId) return;
+  if (!confirm("Удалить эту пару из журнала?")) return;
+  const week = getCurrentWeek();
+  week.lessons = week.lessons.filter(x => x.id !== editingLessonId);
+  saveState();
+  closeModal('modal-lesson');
+  renderWeek();
+}
+
+function quickDeleteLesson(lessonId) {
+  const week = getCurrentWeek();
+  const l = week.lessons.find(x => x.id === lessonId);
+  if (!l) return;
+  if (!confirm(`Удалить пару «${l.subject}» (${l.date})?`)) return;
+  week.lessons = week.lessons.filter(x => x.id !== lessonId);
+  saveState();
+  renderWeek();
+}
+
+function moveLesson(lessonId, dir) {
+  const week = getCurrentWeek();
+  const idx = week.lessons.findIndex(x => x.id === lessonId);
+  const target = idx + dir;
+  if (idx < 0 || target < 0 || target >= week.lessons.length) return;
+  [week.lessons[idx], week.lessons[target]] = [week.lessons[target], week.lessons[idx]];
+  saveState();
+  renderWeek();
+}
+
+function openNewWeekModal() {
+  document.getElementById('new-week-label').value = '';
+  openModal('modal-new-week');
+}
+
+function createEmptyWeek() {
+  const label = document.getElementById('new-week-label').value.trim();
+  if (!label) { showToast("Введите период недели"); return; }
+  const id = 'w_' + Date.now();
+  appData.weeks.push({ id, label, lessons: [] });
+  currentWeekId = id;
+  saveState();
+  closeModal('modal-new-week');
+  renderWeek();
+  showToast("Неделя создана");
+}
+
+function deleteCurrentWeek() {
+  if (appData.weeks.length <= 1) { showToast("Нельзя удалить последнюю неделю"); return; }
+  const week = getCurrentWeek();
+  if (!confirm(`Удалить неделю «${week.label}» вместе со всеми отметками?`)) return;
+  appData.weeks = appData.weeks.filter(w => w.id !== week.id);
+  currentWeekId = appData.weeks[appData.weeks.length - 1].id;
+  saveState();
+  renderWeek();
+  showToast("Неделя удалена");
+}
+
+/* ==========================================================================
+   7. DETERMINISTIC SCHEDULE TEXT PARSER & OPTIONAL PDF IMPORT
+   ========================================================================== */
+function detectSubgroupKey(subject, groupText) {
+  const s = (subject || '').toLowerCase();
+  const g = (groupText || '').toLowerCase();
+  if (s.includes('медицинская подготовка')) return 'med';
+  if (s.includes('допризывная подготовка')) return 'dopr';
+  if (s.includes('информатик')) {
+    if (g.includes('1')) return 'info_1';
+    if (g.includes('2')) return 'info_2';
+  }
+  if (s.includes('иностранн') || s.includes('немецк') || s.includes('английск')) {
+    if (g.includes('3') || s.includes('немецк')) return 'lang_3';
+    if (g.includes('1')) return 'lang_1';
+    if (g.includes('2')) return 'lang_2';
+  }
+  return 'all';
+}
+
+function shouldExcludeSubject(subject) {
+  const s = (subject || '').toLowerCase();
+  return s.includes('факультатив') || s.includes('кураторск') || s.includes('информационный час');
+}
+
+function parsePastedSchedule() {
+  const raw = document.getElementById('raw-schedule-text').value;
+  if (!raw.trim()) { showToast("Вставьте текст расписания с сайта колледжа"); return; }
+  const excludeExtras = document.getElementById('filter-extra-hours').checked;
+
+  const text = raw.replace(/\r/g, '\n');
+  const dayRegex = /(Понедельник|Вторник|Среда|Четверг|Пятница|Суббота)\s*[\t|\n ]*(\d{2}\.\d{2}\.\d{4})/gi;
+  const dayMatches = [...text.matchAll(dayRegex)];
+  if (!dayMatches.length) {
+    showToast("Не найдены дни недели и даты (например, Понедельник 14.12.2026)");
+    return;
+  }
+
+  let weekLabel = `${dayMatches[0][2]} - ${dayMatches[dayMatches.length - 1][2]}`;
+  const weekLineMatch = text.match(/Неделя\s+(\d{2}\.\d{2}\.\d{4})\s*[-–—]?\s*(\d{2}\.\d{2}\.\d{4})/i);
+  if (weekLineMatch) weekLabel = `${weekLineMatch[1]} - ${weekLineMatch[2]}`;
+
+  const lessons = [];
+  const timeSlotRe = /\b\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\b/g;
+  const groupRe = /(Вся группа|[1-3]\s*подгруппа)/i;
+  const teacherRe = /[А-ЯЁ][а-яё\-]+\s+[А-ЯЁ]\.[А-ЯЁ]\.(?:\s*,\s*[А-ЯЁ][а-яё\-]+\s+[А-ЯЁ]\.[А-ЯЁ]\.)*/g;
+
+  for (let i = 0; i < dayMatches.length; i++) {
+    const dateStr = dayMatches[i][2];
+    const startIdx = dayMatches[i].index + dayMatches[i][0].length;
+    const endIdx = (i + 1 < dayMatches.length) ? dayMatches[i + 1].index : text.length;
+    let block = text.slice(startIdx, endIdx)
+      .replace(/Скачать расписание в PDF.*/gi, '')
+      .replace(/Предмет\s*[\t| ]*Преподаватель\s*[\t| ]*Группа\s*[\t| ]*Кабинет/gi, '');
+
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+    const hasTabs = lines.some(l => (l.match(/\t/g) || []).length >= 3);
+
+    if (hasTabs) {
+      let logicalRows = [];
+      for (const line of lines) {
+        if (/^(Предмет|Преподаватель|Группа|Кабинет)$/i.test(line)) continue;
+        const tabCount = (line.match(/\t/g) || []).length;
+        if (tabCount >= 2 || logicalRows.length === 0) logicalRows.push(line);
+        else logicalRows[logicalRows.length - 1] += ' ' + line;
+      }
+      for (const row of logicalRows) {
+        const cols = row.split('\t').map(c => c.replace(/\s+/g, ' ').trim());
+        const times = row.match(timeSlotRe) || [];
+        if (!times.length) continue;
+
+        const grpMatch = row.match(groupRe);
+        const grpText = grpMatch ? grpMatch[1] : 'Вся группа';
+        const teachers = row.match(teacherRe);
+        const teacherText = teachers ? teachers.join(', ') : '';
+
+        let subject = '';
+        for (const c of cols) {
+          if (!c || /^\d$/.test(c)) continue;
+          if (timeSlotRe.test(c)) { timeSlotRe.lastIndex = 0; continue; }
+          if (groupRe.test(c)) continue;
+          if (teacherText && c.includes(teacherText.split(',')[0])) continue;
+          if (/^(\d{2,3}[а-яa-z]?|спортзал|тир)$/i.test(c)) continue;
+          subject = subject ? (subject + ' ' + c) : c;
+        }
+        subject = subject.replace(timeSlotRe, '').replace(/^\d+\s+/, '').replace(/\s+/g, ' ').trim();
+        if (!subject || (excludeExtras && shouldExcludeSubject(subject))) continue;
+
+        const subKey = detectSubgroupKey(subject, grpText);
+        if ((subKey.startsWith('lang_') || subKey.startsWith('info_')) && !subject.includes('подгруппа')) {
+          const num = grpText.match(/[1-3]/);
+          if (num) subject += ` (${num[0]} подгруппа)`;
+        }
+        lessons.push(makeLesson('imp_' + Date.now() + '_' + lessons.length, dateStr, subject, Math.max(1, times.length), teacherText, subKey));
+      }
+    } else {
+      const chunks = [];
+      let cursor = 0;
+      const gGlobal = /(Вся группа|[1-3]\s*подгруппа)/gi;
+      let gm;
+      while ((gm = gGlobal.exec(block)) !== null) {
+        const seg = block.slice(cursor, gm.index + gm[0].length);
+        chunks.push({ seg, grpText: gm[1] });
+        cursor = gm.index + gm[0].length;
+        const rest = block.slice(cursor);
+        const roomSkip = rest.match(/^\s*[\t| ]*(Спортзал|тир|\d{3}[а-яa-z]?)\b/i);
+        if (roomSkip) { cursor += roomSkip[0].length; gGlobal.lastIndex = cursor; }
+      }
+      for (const ch of chunks) {
+        const times = ch.seg.match(timeSlotRe) || [];
+        const teachers = ch.seg.match(teacherRe) || [];
+        const teacherText = teachers.join(', ');
+        let clean = ch.seg
+          .replace(timeSlotRe, ' ').replace(groupRe, ' ').replace(teacherRe, ' ')
+          .replace(/[|]/g, ' ').replace(/\b[1-6]\b/g, ' ')
+          .replace(/\b(Предмет|Преподаватель|Группа|Кабинет|Спортзал|тир|\d{3}[а-яa-z]?)\b/gi, ' ')
+          .replace(/\s+/g, ' ').trim();
+        if (!clean || (excludeExtras && shouldExcludeSubject(clean))) continue;
+        const subKey = detectSubgroupKey(clean, ch.grpText);
+        if ((subKey.startsWith('lang_') || subKey.startsWith('info_')) && !clean.includes('подгруппа')) {
+          const num = ch.grpText.match(/[1-3]/);
+          if (num) clean += ` (${num[0]} подгруппа)`;
+        }
+        lessons.push(makeLesson('imp_' + Date.now() + '_' + lessons.length, dateStr, clean, Math.max(1, times.length || 2), teacherText, subKey));
+      }
+    }
+  }
+
+  if (!lessons.length) {
+    showToast("Не удалось распознать пары. Убедитесь, что скопировали таблицу целиком.");
+    return;
+  }
+  pendingImportWeek = { id: 'w_' + Date.now(), label: weekLabel, lessons };
+  renderImportPreview();
+  showToast(`Распознано пар: ${lessons.length}`);
+}
+
+async function loadPdfJsIfNeeded() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  await new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Не удалось загрузить pdf.js'));
+    document.head.appendChild(s);
+  });
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  return window.pdfjsLib;
+}
+
+async function handlePdfOrImageUpload(ev) {
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  if (!cloudCfg.geminiKey || !cloudCfg.geminiKey.trim()) {
+    showToast("Введите ключ Gemini API в «Настройках и группе» или вставьте расписание текстом выше");
+    return;
+  }
+  const statusEl = document.getElementById('pdf-upload-status');
+  statusEl.textContent = 'Подготовка страниц…';
+  try {
+    const imagesBase64 = [];
+    if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+      const pdfjs = await loadPdfJsIfNeeded();
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjs.getDocument({ data: buf }).promise;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        statusEl.textContent = `Обработка страницы ${p} из ${pdf.numPages}…`;
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 1.8 });
+        const canvas = document.createElement('canvas');
+        canvas.width = vp.width; canvas.height = vp.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        imagesBase64.push(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]);
+      }
+    } else {
+      const dataUrl = await new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result);
+        fr.onerror = rej;
+        fr.readAsDataURL(file);
+      });
+      imagesBase64.push(dataUrl.split(',')[1]);
+    }
+    statusEl.textContent = 'Распознавание расписания…';
+    const excludeExtras = document.getElementById('filter-extra-hours').checked;
+    const promptText = `Извлеки расписание группы 11 мс в строгий JSON:
+{"label":"ДД.ММ.ГГГГ - ДД.ММ.ГГГГ","lessons":[{"date":"ДД.ММ.ГГГГ","subject":"Полное название","hours":2,"teacher":"Фамилия И.О.","group":"Вся группа"}]}
+Параллельные пары пиши отдельными объектами. Двух преподавателей — через запятую. hours = число 45-минутных интервалов (1 или 2). Склеивай названия на стыках страниц. ${excludeExtras ? 'НЕ включай Факультативные занятия, Кураторский час и Информационный час.' : ''}`;
+
+    const parts = [{ text: promptText }];
+    imagesBase64.forEach(b64 => parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } }));
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cloudCfg.geminiKey.trim())}`;
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } })
+    });
+    if (!resp.ok) throw new Error('Gemini HTTP ' + resp.status);
+    const data = await resp.json();
+    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = JSON.parse(rawText.replace(/^```json\s*|\s*```$/g, '').trim());
+    const lessons = (parsed.lessons || []).map((l, idx) => {
+      let subj = (l.subject || '').trim();
+      const subKey = detectSubgroupKey(subj, l.group || '');
+      if ((subKey.startsWith('lang_') || subKey.startsWith('info_')) && !subj.includes('подгруппа')) {
+        const m = (l.group || '').match(/[1-3]/);
+        if (m) subj += ` (${m[0]} подгруппа)`;
+      }
+      return makeLesson('pdf_' + Date.now() + '_' + idx, l.date, subj, Number(l.hours) || 2, l.teacher || '', subKey);
+    });
+    pendingImportWeek = { id: 'w_' + Date.now(), label: parsed.label || 'Новая неделя', lessons };
+    renderImportPreview();
+    statusEl.textContent = `Готово: распознано ${lessons.length} пар`;
+  } catch (err) {
+    statusEl.textContent = 'Ошибка: ' + err.message;
+    showToast("Ошибка чтения PDF: " + err.message);
+  }
+}
+
+function renderImportPreview() {
+  const card = document.getElementById('import-preview-card');
+  if (!pendingImportWeek) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  document.getElementById('import-week-label').value = pendingImportWeek.label;
+  document.getElementById('import-preview-tbody').innerHTML = pendingImportWeek.lessons.map((l, i) => `
+    <tr>
+      <td><input type="text" value="${esc(l.date)}" style="width:98px;padding:4px 6px;" onchange="pendingImportWeek.lessons[${i}].date=this.value" /></td>
+      <td><input type="text" value="${esc(l.subject)}" style="width:100%;min-width:170px;padding:4px 6px;" onchange="pendingImportWeek.lessons[${i}].subject=this.value" /></td>
+      <td style="text-align:center;"><input type="number" min="1" max="6" value="${esc(l.hours)}" style="width:52px;padding:4px;text-align:center;" onchange="pendingImportWeek.lessons[${i}].hours=Number(this.value)||1" /></td>
+      <td><input type="text" value="${esc(l.teacher)}" style="width:155px;padding:4px 6px;" onchange="pendingImportWeek.lessons[${i}].teacher=this.value" /></td>
+      <td>
+        <select style="padding:4px 6px;font-size:12px;" onchange="pendingImportWeek.lessons[${i}].subgroup=this.value">
+          ${Object.entries(SUBGROUP_LABELS).map(([k, v]) => `<option value="${k}" ${k === l.subgroup ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="icon-act del" onclick="pendingImportWeek.lessons.splice(${i},1);renderImportPreview();">✕</button></td>
+    </tr>
+  `).join('');
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function saveImportedWeek() {
+  if (!pendingImportWeek || !pendingImportWeek.lessons.length) return;
+  pendingImportWeek.label = document.getElementById('import-week-label').value.trim() || pendingImportWeek.label;
+  const existingIdx = appData.weeks.findIndex(w => w.label === pendingImportWeek.label);
+  if (existingIdx >= 0) {
+    if (!confirm(`Неделя «${pendingImportWeek.label}» уже есть в журнале. Заменить её?`)) return;
+    pendingImportWeek.id = appData.weeks[existingIdx].id;
+    appData.weeks[existingIdx] = pendingImportWeek;
+  } else {
+    appData.weeks.push(pendingImportWeek);
+  }
+  currentWeekId = pendingImportWeek.id;
+  pendingImportWeek = null;
+  document.getElementById('import-preview-card').style.display = 'none';
+  document.getElementById('raw-schedule-text').value = '';
+  saveState();
+  renderAll();
+  switchTab('week');
+  showToast("Неделя добавлена в журнал");
+}
+
+function cancelImportPreview() {
+  pendingImportWeek = null;
+  document.getElementById('import-preview-card').style.display = 'none';
+}
+
+/* ==========================================================================
+   8. MONTHLY VEDAMASC
+   ========================================================================== */
+function getAvailableMonths() {
+  const set = new Set();
+  appData.weeks.forEach(w => {
+    w.lessons.forEach(l => {
+      const m = String(l.date || '').match(/^\d{2}\.(\d{2})\.(\d{4})$/);
+      if (m) set.add(`${m[2]}-${m[1]}`);
+    });
+  });
+  const arr = [...set].sort();
+  if (!arr.length) arr.push('2026-12');
+  return arr;
+}
+
+function renderMonthSelect() {
+  const sel = document.getElementById('month-select');
+  const prev = sel.value;
+  const months = getAvailableMonths();
+  sel.innerHTML = months.map(mk => {
+    const [y, m] = mk.split('-');
+    return `<option value="${mk}">${MONTHS_RU[Number(m) - 1]} ${y}</option>`;
+  }).join('');
+  sel.value = (prev && months.includes(prev)) ? prev : months[0];
+}
+
+function buildMonthlyReport(monthKey) {
+  const [yearStr, monthStr] = monthKey.split('-');
+  const map = {};
+  appData.weeks.forEach(w => {
+    w.lessons.forEach(l => {
+      const m = String(l.date || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+      if (!m || m[3] !== yearStr || m[2] !== monthStr) return;
+      const day = Number(m[1]);
+      const hrs = Number(l.hours) || 0;
+      Object.entries(l.absences || {}).forEach(([st, reason]) => {
+        if (!map[st]) map[st] = { student: st, days: {}, total: 0, U: 0, N: 0 };
+        if (!map[st].days[day]) map[st].days[day] = { total: 0, U: 0, N: 0, items: [] };
+        map[st].days[day].total += hrs;
+        if (reason === 'N') { map[st].days[day].N += hrs; map[st].N += hrs; }
+        else { map[st].days[day].U += hrs; map[st].U += hrs; }
+        map[st].total += hrs;
+        map[st].days[day].items.push({ weekId: w.id, lesson: l, reason });
+      });
+    });
+  });
+
+  const orderIdx = new Map(appData.students.map((s, i) => [s, i]));
+  const rows = Object.values(map)
+    .filter(r => r.total > 0)
+    .sort((a, b) => {
+      const ia = orderIdx.has(a.student) ? orderIdx.get(a.student) : 999;
+      const ib = orderIdx.has(b.student) ? orderIdx.get(b.student) : 999;
+      return ia !== ib ? ia - ib : a.student.localeCompare(b.student, 'ru');
+    });
+
+  return {
+    rows,
+    grandTotal: rows.reduce((s, r) => s + r.total, 0),
+    grandN: rows.reduce((s, r) => s + r.N, 0),
+    yearStr,
+    monthNum: Number(monthStr)
+  };
+}
+
+function renderMonth() {
+  renderMonthSelect();
+  const mk = document.getElementById('month-select').value;
+  const rep = buildMonthlyReport(mk);
+  const table = document.getElementById('ved-table');
+  document.getElementById('ved-summary-title').textContent =
+    `Ведомость за ${MONTHS_RU[rep.monthNum - 1].toLowerCase()} ${rep.yearStr} г. — учащихся: ${rep.rows.length}, всего часов: ${rep.grandTotal} (неуваж.: ${rep.grandN})`;
+
+  let thead = `<thead><tr><th style="width:28px;">№</th><th class="name-col">Фамилия И.О.</th>`;
+  for (let d = 1; d <= 31; d++) thead += `<th>${d}</th>`;
+  thead += `<th>Всего</th><th>Неуваж.</th></tr></thead>`;
+
+  let tbody = '<tbody>';
+  if (!rep.rows.length) {
+    tbody += `<tr><td colspan="35" style="padding:24px;color:var(--text-muted);">За этот месяц пропусков пока не отмечено.</td></tr>`;
+  } else {
+    rep.rows.forEach((r, idx) => {
+      tbody += `<tr><td>${idx + 1}</td><td class="name-col" style="font-weight:600;">${esc(r.student)}</td>`;
+      for (let d = 1; d <= 31; d++) {
+        const cell = r.days[d];
+        if (!cell) tbody += `<td></td>`;
+        else {
+          const cls = cell.N > 0 && cell.U > 0 ? 'has-mix' : (cell.N > 0 ? 'has-N' : 'has-U');
+          tbody += `<td class="day-cell ${cls}" onclick="openVedDayModal('${esc(r.student)}','${mk}',${d})" title="У: ${cell.U}, Н: ${cell.N}">${cell.total}</td>`;
+        }
+      }
+      tbody += `<td style="font-weight:700;">${r.total}</td><td style="font-weight:700;color:${r.N > 0 ? 'var(--danger)' : 'inherit'};">${r.N}</td></tr>`;
+    });
+    tbody += `<tr style="background:#f8fafc;font-weight:800;">
+      <td colspan="33" style="text-align:right;padding-right:10px;">ВСЕГО:</td>
+      <td>${rep.grandTotal}</td>
+      <td style="color:${rep.grandN > 0 ? 'var(--danger)' : 'inherit'};">${rep.grandN}</td>
+    </tr>`;
+  }
+  tbody += '</tbody>';
+  table.innerHTML = thead + tbody;
+}
+
+function openVedDayModal(student, monthKey, day) {
+  activeVedDayCtx = { student, monthKey, day };
+  const rep = buildMonthlyReport(monthKey);
+  const row = rep.rows.find(r => r.student === student);
+  const cell = row && row.days[day];
+  if (!cell) return;
+  const [y, m] = monthKey.split('-');
+  document.getElementById('ved-day-title').textContent = student;
+  document.getElementById('ved-day-sub').textContent =
+    `${String(day).padStart(2, '0')}.${m}.${y} • Пропущено: ${cell.total} ч. (У: ${cell.U}, Н: ${cell.N})`;
+  document.getElementById('ved-day-body').innerHTML = cell.items.map(item => `
+    <div class="student-row ${item.reason === 'N' ? 'is-absent-N' : 'is-absent-U'}">
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:13.5px;">${esc(item.lesson.subject)}</div>
+        <div class="hint" style="margin:0;">${esc(item.lesson.hours)} ч. • ${esc(item.lesson.teacher)}</div>
+      </div>
+      <div class="reason-toggle">
+        <button class="reason-btn ${item.reason === 'U' ? 'active-U' : ''}" onclick="toggleVedLessonReason('${item.weekId}','${item.lesson.id}','${esc(student)}','U')">У</button>
+        <button class="reason-btn ${item.reason === 'N' ? 'active-N' : ''}" onclick="toggleVedLessonReason('${item.weekId}','${item.lesson.id}','${esc(student)}','N')">Н</button>
+      </div>
+    </div>
+  `).join('');
+  openModal('modal-ved-day');
+}
+
+function toggleVedLessonReason(weekId, lessonId, student, reason) {
+  const w = appData.weeks.find(x => x.id === weekId);
+  const l = w && w.lessons.find(x => x.id === lessonId);
+  if (!l || !l.absences) return;
+  l.absences[student] = reason;
+  saveState();
+  renderMonth();
+  renderWeek();
+  openVedDayModal(student, activeVedDayCtx.monthKey, activeVedDayCtx.day);
+}
+
+function setStudentDayReason(reason) {
+  if (!activeVedDayCtx) return;
+  const { student, monthKey, day } = activeVedDayCtx;
+  const rep = buildMonthlyReport(monthKey);
+  const row = rep.rows.find(r => r.student === student);
+  const cell = row && row.days[day];
+  if (!cell) return;
+  cell.items.forEach(item => { item.lesson.absences[student] = reason; });
+  saveState();
+  renderMonth();
+  renderWeek();
+  openVedDayModal(student, monthKey, day);
+}
+
+/* ==========================================================================
+   9. PRINTING (DAYS NEVER SPLIT ACROSS PAGES + DATES NEVER WRAP)
+   ========================================================================== */
+function triggerBrowserPrint() {
+  try { window.print(); }
+  catch (e) { alert("Браузер заблокировал печать. Откройте журнал по ссылке Netlify в обычной вкладке."); }
+}
+
+function printWeekly() {
+  const week = getCurrentWeek();
+  if (!week || !week.lessons.length) { showToast("На этой неделе нет пар для печати"); return; }
+
+  const leftMargin = appData.settings.bindingMargin === '10' ? '10mm' : '16mm';
+  document.getElementById('dynamic-page-style').textContent =
+    `@page { size: A4 portrait; margin: 10mm 10mm 10mm ${leftMargin}; }`;
+
+  const showHeader = appData.settings.printHeader !== 'no';
+
+  // Group consecutive lessons by date into separate <tbody class="day-tbody"> blocks
+  // so browser print engine keeps every single day 100% intact on one page!
+  const dayBlocks = [];
+  week.lessons.forEach(l => {
+    if (!dayBlocks.length || dayBlocks[dayBlocks.length - 1].date !== l.date) {
+      dayBlocks.push({ date: l.date, items: [l] });
+    } else {
+      dayBlocks[dayBlocks.length - 1].items.push(l);
+    }
+  });
+
+  const tbodiesHtml = dayBlocks.map(block => {
+    const rows = block.items.map((l, idx) => {
+      const absNames = Object.keys(l.absences || {}).map(formatPrintStudentName);
+      const absStr = absNames.length ? absNames.join(', ') : '—';
+      return `
+        <tr>
+          <td class="col-date">${idx === 0 ? esc(l.date) : ''}</td>
+          <td class="col-subj">${esc(l.subject)}</td>
+          <td class="col-hrs">${esc(l.hours)}</td>
+          <td class="col-tchr">${esc(l.teacher)}</td>
+          <td class="col-abs">${esc(absStr)}</td>
+          <td class="col-sign"></td>
+        </tr>
+      `;
+    }).join('');
+    return `<tbody class="day-tbody">${rows}</tbody>`;
+  }).join('');
+
+  document.getElementById('print-area').innerHTML = `
+    <div class="print-doc-weekly">
+      ${showHeader ? `
+        <div class="print-header-weekly">
+          <h1>Учёт посещаемости учебных занятий — группа ${esc(appData.settings.group || '11 мс')}</h1>
+          <p>Неделя: ${esc(week.label)}</p>
+        </div>
+      ` : ''}
+      <table class="print-weekly-table">
+        <thead>
+          <tr>
+            <th class="col-date">Дата</th>
+            <th class="col-subj">Учебный предмет</th>
+            <th class="col-hrs">Кол-во<br>у/ч</th>
+            <th class="col-tchr">Преподаватель</th>
+            <th class="col-abs">Отсутствующие уч-ся</th>
+            <th class="col-sign">Подпись</th>
+          </tr>
+        </thead>
+        ${tbodiesHtml}
+      </table>
+    </div>
+  `;
+  setTimeout(triggerBrowserPrint, 80);
+}
+
+function printMonthly() {
+  const mk = document.getElementById('month-select').value;
+  const rep = buildMonthlyReport(mk);
+  const pad30 = document.getElementById('ved-pad-30').checked;
+  const totalRows = pad30 ? Math.max(30, rep.rows.length) : Math.max(1, rep.rows.length);
+
+  document.getElementById('dynamic-page-style').textContent =
+    `@page { size: A4 landscape; margin: 9mm 9mm 9mm 12mm; }`;
+
+  let dayHeaders = '';
+  for (let d = 1; d <= 31; d++) dayHeaders += `<th class="v-day">${d}</th>`;
+
+  let bodyRows = '';
+  for (let i = 0; i < totalRows; i++) {
+    const r = rep.rows[i];
+    if (r) {
+      let cells = '';
+      for (let d = 1; d <= 31; d++) cells += `<td>${r.days[d] ? r.days[d].total : ''}</td>`;
+      bodyRows += `<tr><td>${i + 1}</td><td class="v-fio">${esc(r.student)}</td>${cells}<td><b>${r.total}</b></td><td>${r.N}</td></tr>`;
+    } else {
+      let emptyCells = '';
+      for (let d = 1; d <= 31; d++) emptyCells += `<td></td>`;
+      bodyRows += `<tr><td>${i + 1}</td><td class="v-fio"></td>${emptyCells}<td></td><td></td></tr>`;
+    }
+  }
+
+  document.getElementById('print-area').innerHTML = `
+    <div class="print-doc-ved">
+      <div class="ved-print-head">
+        <div class="v-title">ВЕДАМАСЦЬ</div>
+        <div class="v-sub">уліку вучэбных гадзін, прапушчаных навучэнцамі</div>
+        <div class="v-sub">за <span class="ved-u">${esc(MONTHS_BY_GEN[rep.monthNum - 1])}</span> ${esc(rep.yearStr)} г.</div>
+        <div class="v-meta">
+          Спецыяльнасць <span class="ved-u">${esc(appData.settings.specialty || 'Сестринское дело')}</span>
+          курс <span class="ved-u">${esc(appData.settings.course || '1')}</span>
+          група <span class="ved-u">${esc(appData.settings.group || '11 мс')}</span>
+        </div>
+      </div>
+      <table class="print-ved-table">
+        <thead>
+          <tr>
+            <th class="v-num" rowspan="2">№</th>
+            <th class="v-fio" rowspan="2">Прозвішча, імя, імя па бацьку</th>
+            <th colspan="31">Чысла месяца</th>
+            <th class="v-tot" rowspan="2">Усяго</th>
+            <th class="v-tot" rowspan="2">Непав.</th>
+          </tr>
+          <tr>${dayHeaders}</tr>
+        </thead>
+        <tbody>
+          ${bodyRows}
+          <tr>
+            <td colspan="33" style="text-align:right;padding-right:6pt;font-weight:bold;">ВСЕГО:</td>
+            <td><b>${rep.grandTotal}</b></td>
+            <td><b>${rep.grandN}</b></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="ved-print-footer">
+        <div>Куратар вучэбнай групы: <span class="ved-sign-line">${esc(appData.settings.curator || '')}</span></div>
+        <div>Загадчык аддзяленнем: <span class="ved-sign-line">${esc(appData.settings.head || '')}</span></div>
+      </div>
+    </div>
+  `;
+  setTimeout(triggerBrowserPrint, 80);
+}
+
+/* ==========================================================================
+   10. SETTINGS & BACKUP
+   ========================================================================== */
+function renderSettings() {
+  document.getElementById('cfg-firebase-url').value = cloudCfg.firebaseUrl || '';
+  document.getElementById('cfg-firebase-secret').value = cloudCfg.firebaseSecret || '';
+  document.getElementById('cfg-gemini-key').value = cloudCfg.geminiKey || '';
+
+  document.getElementById('cfg-group').value = appData.settings.group || '';
+  document.getElementById('cfg-course').value = appData.settings.course || '';
+  document.getElementById('cfg-specialty').value = appData.settings.specialty || '';
+  document.getElementById('cfg-curator').value = appData.settings.curator || '';
+  document.getElementById('cfg-head').value = appData.settings.head || '';
+  document.getElementById('cfg-print-name-mode').value = appData.settings.printNameMode || 'surname';
+  document.getElementById('cfg-binding-margin').value = appData.settings.bindingMargin || '16';
+
+  document.getElementById('cfg-students').value = appData.students.join('\n');
+
+  const subSel = document.getElementById('subgroup-edit-select');
+  const prevSub = subSel.value || 'info_1';
+  subSel.innerHTML = Object.entries(SUBGROUP_LABELS)
+    .filter(([k]) => k !== 'all')
+    .map(([k, v]) => `<option value="${k}" ${k === prevSub ? 'selected' : ''}>${esc(v)}</option>`)
+    .join('');
+  renderSubgroupEditor();
+}
+
+function renderSubgroupEditor() {
+  const key = document.getElementById('subgroup-edit-select').value;
+  const members = new Set(appData.subgroups[key] || []);
+  document.getElementById('subgroup-check-grid').innerHTML = appData.students.map(st => `
+    <label class="check-item">
+      <input type="checkbox" value="${esc(st)}" ${members.has(st) ? 'checked' : ''} />
+      <span>${esc(st)}</span>
+    </label>
+  `).join('');
+}
+
+function saveSubgroupEdit() {
+  const key = document.getElementById('subgroup-edit-select').value;
+  const checks = document.querySelectorAll('#subgroup-check-grid input[type="checkbox"]:checked');
+  appData.subgroups[key] = [...checks].map(c => c.value);
+  saveState();
+  showToast(`Подгруппа «${SUBGROUP_LABELS[key]}» сохранена (${appData.subgroups[key].length} чел.)`);
+}
+
+function saveStudentsList() {
+  const lines = document.getElementById('cfg-students').value
+    .split('\n').map(s => s.replace(/^\d+[\.\)]\s*/, '').trim()).filter(Boolean);
+  if (!lines.length) { showToast("Список группы не может быть пустым"); return; }
+  appData.students = lines;
+  saveState();
+  renderSubgroupEditor();
+  showToast(`Список группы обновлён (${lines.length} чел.)`);
+}
+
+function saveGeneralSettings() {
+  cloudCfg.geminiKey = document.getElementById('cfg-gemini-key').value.trim();
+  saveCloudCfgLocal();
+  appData.settings.group = document.getElementById('cfg-group').value.trim();
+  appData.settings.course = document.getElementById('cfg-course').value.trim();
+  appData.settings.specialty = document.getElementById('cfg-specialty').value.trim();
+  appData.settings.curator = document.getElementById('cfg-curator').value.trim();
+  appData.settings.head = document.getElementById('cfg-head').value.trim();
+  appData.settings.printNameMode = document.getElementById('cfg-print-name-mode').value;
+  appData.settings.bindingMargin = document.getElementById('cfg-binding-margin').value;
+  saveState();
+  renderWeek();
+  showToast("Настройки сохранены");
+}
+
+async function saveCloudConfig() {
+  const url = document.getElementById('cfg-firebase-url').value.trim();
+  const secret = document.getElementById('cfg-firebase-secret').value.trim();
+  const msgEl = document.getElementById('cloud-test-msg');
+  if (!url) {
+    cloudCfg.firebaseUrl = ''; cloudCfg.firebaseSecret = '';
+    saveCloudCfgLocal();
+    setSyncStatus('', 'Локально');
+    msgEl.textContent = 'Облачная синхронизация отключена.';
+    return;
+  }
+  if (!url.startsWith('https://')) { msgEl.textContent = 'Адрес должен начинаться с https://'; return; }
+  cloudCfg.firebaseUrl = url;
+  cloudCfg.firebaseSecret = secret.replace(/^zhurnal_/i, '');
+  document.getElementById('cfg-firebase-secret').value = cloudCfg.firebaseSecret;
+  saveCloudCfgLocal();
+  msgEl.textContent = 'Проверка подключения к Firebase…';
+  const ok = await syncPull(false);
+  msgEl.textContent = ok
+    ? 'Подключение работает! Синхронизация включена.'
+    : 'Не удалось подключиться. Проверьте адрес базы и вкладку Rules в Firebase.';
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `zhurnal_11ms_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Резервная копия скачана");
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const parsed = JSON.parse(fr.result);
+      if (!parsed.weeks || !parsed.students) throw new Error('Неверный формат');
+      appData = parsed;
+      currentWeekId = appData.weeks[appData.weeks.length - 1].id;
+      saveState();
+      renderAll();
+      showToast("Резервная копия загружена");
+    } catch (e) { showToast("Ошибка чтения файла: " + e.message); }
+  };
+  fr.readAsText(file);
+}
+
+function resetDemoData() {
+  if (!confirm("Сбросить журнал к исходным 4 неделям декабря 2026?")) return;
+  appData = createInitialData();
+  currentWeekId = appData.weeks[1].id;
+  saveState();
+  renderAll();
+  showToast("Данные сброшены");
+}
+
+/* ==========================================================================
+   11. INIT
+   ========================================================================== */
+function renderAll() {
+  renderWeek();
+  renderMonth();
+  renderSettings();
+  applyWeekViewMode();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderAll();
+  if (isCloudConfigured()) syncPull(false);
+  else setSyncStatus('', 'Локально');
+});
+
+window.addEventListener('resize', () => {
+  if (!manualViewMode) applyWeekViewMode();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!isCloudConfigured()) return;
+  if (document.visibilityState === 'hidden' && hasUnsyncedChanges) {
+    clearTimeout(syncTimer);
+    syncPush(false);
+  } else if (document.visibilityState === 'visible') {
+    if (hasUnsyncedChanges) syncPush(false);
+    else syncPull(false);
+  }
+});
+</script>
+</body>
+</html>
