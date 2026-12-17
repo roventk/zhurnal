@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Журнал 11 мс" />
   <title>Журнал старосты 11 мс</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M21 16h16l10 10v22a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 32h16M24 40h12' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=-sdmv71NhUe5OTD6iCL3KaGadDulkCZnGjlezrNV6q_t0IrEaY8AX0EaY7fRuMsFPJmGgawIVC2t3broF7Rax39Vf9gVfCyJE2mw5N6Xe7ffUipuhAsZ37CnoYdw8d0vLg-0hz-s_yf5e44AVjwcyglTd7xhto3ZlQtYfBBvXvMbcSCBDgh4CT4ushkKx3rQ0ZeiaIoHCkVnW7Fs_9oL14wFxCAwhQlogRWfb2DaX89uxjdOjnRk0kQSxW9djXR_n_CgE0rP1-b9uzwcYnbN4Gy06hUXOnwianH8k4Uw5qSoU8sCXB1M1XbVScJizhWNIUne_ttXEGXCCKWNaoAusg" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=SGCpPdpWGPPExIAh81J8Qg2W_oo52o2gMRfqkN8iaMkvgO_cL5pHK89O3MQJcERCSEqwjF6Ef6lzq3X81Y_GST8ZPqxHomuUABYYj0fwPE-Csar3N3sDvhFOdZfP3THvBV3HQ5C4AyjJ-syVa-I15GwuSk2cbDjyJStkS1H-HFvfga7XV2HFHttq1O7_12rdbRCMfLyTg6fnV2uzB9koKBYUQKt5RRlaStkTBO_nF9wyqgTgcv7KOJdfP5IJM0iOaKZtgLH7wr6smKq8N5O6Cjqryet0d_ZNjKJHgwBIGrRvfIsdrCqxaLOPwFxJHHNkbpBsIDf3eN8ZO4S5bTkBRQ" charset="UTF-8"></script><style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -1538,7 +1538,7 @@ function makeLesson(id, date, subject, hours, teacher, subgroup = "all") {
 
 function createInitialData() {
   return {
-    updatedAt: Date.now(),
+    updatedAt: 0,
     settings: {
       group: "11 мс",
       course: "1",
@@ -1791,6 +1791,16 @@ function scheduleSyncPush() {
   syncTimer = setTimeout(() => syncPush(false), 900);
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+  } finally {
+    clearTimeout(id);
+  }
+}
+
 async function syncPush(manual = false) {
   if (!isCloudConfigured()) {
     if (manual) showToast("Сначала укажите адрес Firebase во вкладке «Настройки и группа»");
@@ -1804,7 +1814,7 @@ async function syncPush(manual = false) {
       updatedAt: appData.updatedAt || Date.now(),
       payload: JSON.stringify(appData)
     };
-    const res = await fetch(getFirebaseEndpoint(), {
+    const res = await fetchWithTimeout(getFirebaseEndpoint(), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(envelope)
@@ -1833,7 +1843,7 @@ async function syncPull(forceOverwrite = false) {
   }
   setSyncStatus('syncing', 'Синхронизация…');
   try {
-    const res = await fetch(getFirebaseEndpoint(), { method: 'GET', cache: 'no-store' });
+    const res = await fetchWithTimeout(getFirebaseEndpoint(), { method: 'GET', cache: 'no-store' });
     if (!res.ok) {
       let detail = '';
       try { detail = ' — ' + (await res.text()).slice(0, 120); } catch (e) {}
