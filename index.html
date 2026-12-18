@@ -1417,13 +1417,13 @@
           </div>
           <div class="field">
             <label>Модель Gemini (для распознавания PDF)</label>
-            <select id="cfg-gemini-model">
-              <option value="auto">Автоподбор (рекомендуется)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (быстрая, без лишнего thinking)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (сверхбыстрая)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-              <option value="gemini-flash-latest">gemini-flash-latest</option>
-            </select>
+           <select id="cfg-gemini-model">
+           <option value="auto">Автоподбор (рекомендуется)</option>
+           <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (актуальная)</option>
+           <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+           <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+           <option value="gemini-flash-latest">gemini-flash-latest</option>
+         </select>
           </div>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -2978,13 +2978,12 @@ async function loadPdfJsIfNeeded() {
 }
 
 const DEFAULT_GEMINI_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
+  'gemini-3.5-flash-lite',
   'gemini-flash-latest',
+  'gemini-2.5-flash-lite',
   'gemini-2.0-flash',
   'gemini-2.0-flash-lite'
 ];
-
 async function discoverGeminiModels(apiKey, throwOnNetworkError = false) {
   const baseUrl = getGeminiBaseUrl();
   try {
@@ -3019,7 +3018,7 @@ async function discoverGeminiModels(apiKey, throwOnNetworkError = false) {
       if (name.includes('preview') || name.includes('exp')) s -= 15;
       if (name.includes('latest')) s += 15;
       if (name.includes('2.5')) s += 30;
-      if (name.includes('3.')) s += 25;
+      if (name.includes('3.')) s += 60;
       if (name.includes('2.0')) s += 10;
       return s;
     };
