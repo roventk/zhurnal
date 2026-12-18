@@ -2413,7 +2413,19 @@ function togglePrintHeaderInline(checked) {
 /* ==========================================================================
    4. RENDER WEEKLY JOURNAL
    ========================================================================== */
+function getWeekSortTime(w) {
+  const m = String(w.label || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+  const firstLesson = (w.lessons || []).find(l => l && l.date);
+  if (firstLesson) {
+    const m2 = String(firstLesson.date).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+    if (m2) return new Date(Number(m2[3]), Number(m2[2]) - 1, Number(m2[1])).getTime();
+  }
+  return Number.MAX_SAFE_INTEGER;
+}
+
 function renderWeekSelect() {
+  appData.weeks.sort((a, b) => getWeekSortTime(a) - getWeekSortTime(b));
   const sel = document.getElementById('week-select');
   sel.innerHTML = appData.weeks.map(w =>
     `<option value="${esc(w.id)}" ${w.id === currentWeekId ? 'selected' : ''}>${esc(w.label)} (${w.lessons.length} пар)</option>`
