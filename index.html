@@ -3,13 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#0f766e" />
+  <script>
+    (function () {
+      function showFatalBanner(title, detail) {
+        try {
+          var existing = document.getElementById('fatal-error-banner');
+          if (!existing) {
+            existing = document.createElement('div');
+            existing.id = 'fatal-error-banner';
+            existing.setAttribute('style',
+              'position:fixed;top:0;left:0;right:0;z-index:2147483647;' +
+              'background:#991b1b;color:#ffffff;padding:12px 14px;' +
+              'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;' +
+              'font-size:13px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,0.4);' +
+              'word-break:break-word;max-height:45vh;overflow:auto;'
+            );
+            var target = document.body || document.documentElement;
+            if (target) target.insertBefore(existing, target.firstChild);
+          }
+          var row = document.createElement('div');
+          row.setAttribute('style', 'margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.25);');
+          var strong = document.createElement('strong');
+          strong.textContent = title + ': ';
+          row.appendChild(strong);
+          row.appendChild(document.createTextNode(String(detail || 'Неизвестная ошибка')));
+          existing.appendChild(row);
+          if (!document.getElementById('fatal-error-controls')) {
+            var ctrl = document.createElement('div');
+            ctrl.id = 'fatal-error-controls';
+            ctrl.setAttribute('style', 'margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;');
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.textContent = 'Скрыть';
+            closeBtn.setAttribute('style', 'background:#fff;color:#991b1b;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;');
+            closeBtn.onclick = function () { if (existing && existing.parentNode) existing.parentNode.removeChild(existing); };
+            var resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.textContent = 'Сбросить кэш данных';
+            resetBtn.setAttribute('style', 'background:#fef2f2;color:#7f1d1d;border:1px solid #fecaca;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;');
+            resetBtn.onclick = function () {
+              try { localStorage.removeItem('zhurnal_11ms_data_v2'); } catch (e) {}
+              location.reload();
+            };
+            ctrl.appendChild(closeBtn);
+            ctrl.appendChild(resetBtn);
+            existing.appendChild(ctrl);
+          }
+        } catch (e) {}
+      }
+      window.__showFatalBanner = showFatalBanner;
+      window.onerror = function (msg, src, line, col, err) {
+        var info = String(msg || 'Ошибка скрипта');
+        if (line) info += ' (строка ' + line + (col ? ':' + col : '') + ')';
+        if (err && err.stack) info += ' — ' + String(err.stack).split('\n')[0];
+        showFatalBanner('Ошибка JS', info);
+        return false;
+      };
+      window.onunhandledrejection = function (ev) {
+        var r = ev && ev.reason;
+        var text = (r && (r.message || r.stack)) ? (r.message || String(r.stack).split('\n')[0]) : String(r || 'Необработанная ошибка Promise');
+        showFatalBanner('Асинхронная ошибка', text);
+      };
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Журнал 11 мс" />
   <title>Журнал старосты 11 мс</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M21 16h16l10 10v22a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 32h16M24 40h12' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xzN5A74auMdnKW-_ZL7WtP0U8b0odRH-vb7doNmva_y9pdnE0qrDgz0M7J1NB9JoX7m2wbWx0ZFHd520Q3kAUuKA0fXFlDP16WaK6Gs7OXoQiF65OemZM21g2511sls6i4bYmPkT5L0g1oHwZ8O8kL8928hzz9BzJyFtCbxKnBFoPrOWHEUZQLX-HrMzBf59fjWnPXtbb_fCb-W0I6PeG6t9Mr8LCJUCDFxm-k1j8qi_bjEL2_bg0ad-101o2tEMdSUnQyZSnjSvMNUb1QH7Z_3yTpvhsvDb0uorLVBGuL8TQ4YmJ-tUwHZGUjhPMH04Cna90GlymbgXJPRc7PyDAA" charset="UTF-8"></script><style>
+  <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -43,9 +107,18 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html {
+      background-color: #f8fafc;
+      color: #0f172a;
+      color-scheme: light;
+      min-height: 100%;
+    }
+
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: #f8fafc;
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
@@ -1058,6 +1131,7 @@
   </style>
   <style id="dynamic-page-style">@page { size: A4 portrait; margin: 10mm 10mm 10mm 16mm; }</style>
 </head>
+<!-- === НАЧАЛО ЧАСТИ 2 === -->
 <body>
 
   <!-- TOP HEADER & CLEAN TABS -->
@@ -1587,7 +1661,8 @@
 
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
-
+<!-- === КОНЕЦ ЧАСТИ 2 === -->
+<!-- === НАЧАЛО ЧАСТИ 3 === -->
 <script>
 /* ==========================================================================
    1. DEFAULT DATA (Group 11 мс, Subgroups, 4 Real Weeks of December 2026)
@@ -1874,7 +1949,7 @@ function normalizeFirebaseSecret(val) {
 }
 
 function normalizeGeminiBaseUrl(val) {
-  const clean = String(val || '').trim().replace(/\/+$/, '');
+  const clean = String(val || '').trim().replace(/\/+$/, '').replace(/\/v1beta$/i, '').replace(/\/+$/, '');
   if (!clean) return '';
   if (!/^https?:\/\//i.test(clean)) return 'https://' + clean;
   return clean;
@@ -1889,27 +1964,40 @@ function loadState() {
     const rawCfg = safeStorageGet(CLOUD_CFG_KEY);
     if (rawCfg) {
       const parsed = JSON.parse(rawCfg);
-      cloudCfg = {
-        firebaseUrl: String(parsed.firebaseUrl || '').trim(),
-        firebaseSecret: normalizeFirebaseSecret(parsed.firebaseSecret || ''),
-        geminiKey: normalizeApiKey(parsed.geminiKey || ''),
-        geminiModel: String(parsed.geminiModel || 'auto').trim() || 'auto',
-        geminiBaseUrl: normalizeGeminiBaseUrl(parsed.geminiBaseUrl || '')
-      };
+      if (parsed && typeof parsed === 'object') {
+        cloudCfg = {
+          firebaseUrl: String(parsed.firebaseUrl || '').trim(),
+          firebaseSecret: normalizeFirebaseSecret(parsed.firebaseSecret || ''),
+          geminiKey: normalizeApiKey(parsed.geminiKey || ''),
+          geminiModel: String(parsed.geminiModel || 'auto').trim() || 'auto',
+          geminiBaseUrl: normalizeGeminiBaseUrl(parsed.geminiBaseUrl || '')
+        };
+      }
     }
-  } catch (e) {}
+  } catch (e) {
+    cloudCfg = { firebaseUrl: "", firebaseSecret: "", geminiKey: "", geminiModel: "auto", geminiBaseUrl: "" };
+    saveCloudCfgLocal();
+  }
 
-  checkMagicSetupHash();
+  try { checkMagicSetupHash(); } catch (e) {}
 
   try {
     const raw = safeStorageGet(STORAGE_KEY);
     if (raw) {
       appData = sanitizeAppData(JSON.parse(raw));
+      // Save migrated/normalized structure safely
+      safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
     } else {
       appData = createInitialData();
       safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
     }
   } catch (e) {
+    // Damaged or outdated localStorage data -> safely reset to clean structure
+    appData = createInitialData();
+    safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
+    setTimeout(() => showToast("Локальные данные были повреждены и автоматически восстановлены"), 400);
+  }
+  if (!appData || !Array.isArray(appData.weeks) || !appData.weeks.length) {
     appData = createInitialData();
   }
   currentWeekId = appData.weeks[1] ? appData.weeks[1].id : appData.weeks[0].id;
@@ -1979,16 +2067,31 @@ function scheduleSyncPush() {
   syncTimer = setTimeout(() => syncPush(false), 900);
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 15000, externalController = null) {
-  const controller = externalController || new AbortController();
+async function fetchWithTimeout(url, options = {}, timeoutMs = 60000, externalController = null) {
+  const hasAbort = typeof AbortController !== 'undefined';
+  const controller = externalController || (hasAbort ? new AbortController() : null);
   let timedOut = false;
-  const id = setTimeout(() => {
-    timedOut = true;
-    try { controller.abort(); } catch (e) {}
-  }, timeoutMs);
+  let timerId = null;
+
+  const fetchOpts = Object.assign({}, options);
+  if (controller) fetchOpts.signal = controller.signal;
+
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => {
+      timedOut = true;
+      if (controller) {
+        try { controller.abort(); } catch (e) {}
+      }
+      const tErr = new Error(`Превышено время ожидания ответа сервера (${Math.round(timeoutMs / 1000)} с)`);
+      tErr.isTimeout = true;
+      reject(tErr);
+    }, timeoutMs);
+  });
+
   try {
-    return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
+    return await Promise.race([fetch(url, fetchOpts), timeoutPromise]);
   } catch (err) {
+    if (err && (err.isTimeout || err.isCancelled)) throw err;
     if (err && err.name === 'AbortError') {
       const errObj = new Error(
         timedOut
@@ -1999,11 +2102,11 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 15000, externalCo
       errObj.isCancelled = !timedOut;
       throw errObj;
     }
-    const netErr = new Error('Нет связи с сервером (проверьте интернет, VPN или блокировку антивируса): ' + (err && err.message ? err.message : 'Failed to fetch'));
+    const netErr = new Error('Нет связи с сервером (проверьте интернет, VPN, прокси или настройки антивируса): ' + (err && err.message ? err.message : 'Failed to fetch'));
     netErr.isNetworkError = true;
     throw netErr;
   } finally {
-    clearTimeout(id);
+    if (timerId) clearTimeout(timerId);
   }
 }
 
@@ -2305,7 +2408,8 @@ function togglePrintHeaderInline(checked) {
   appData.settings.printHeader = checked ? 'yes' : 'no';
   saveState();
 }
-
+// === КОНЕЦ ЧАСТИ 3 ===
+// === НАЧАЛО ЧАСТИ 4 ===
 /* ==========================================================================
    4. RENDER WEEKLY JOURNAL
    ========================================================================== */
@@ -2728,7 +2832,11 @@ function parsePastedSchedule() {
 
   const text = raw.replace(/\r/g, '\n');
   const dayRegex = /(Понедельник|Вторник|Среда|Четверг|Пятница|Суббота)\s*[\t|\n ]*(\d{2}\.\d{2}\.\d{4})/gi;
-  const dayMatches = [...text.matchAll(dayRegex)];
+  const dayMatches = [];
+  let dm;
+  while ((dm = dayRegex.exec(text)) !== null) {
+    dayMatches.push(dm);
+  }
   if (!dayMatches.length) {
     showToast("Не найдены дни недели и даты (например, Понедельник 14.12.2026)");
     return;
@@ -2883,7 +2991,7 @@ async function discoverGeminiModels(apiKey, throwOnNetworkError = false) {
     const res = await fetchWithTimeout(
       `${baseUrl}/v1beta/models?key=${encodeURIComponent(apiKey)}`,
       { method: 'GET', cache: 'no-store' },
-      20000
+      25000
     );
     if (!res.ok) {
       let detail = 'HTTP ' + res.status;
@@ -2925,7 +3033,7 @@ async function discoverGeminiModels(apiKey, throwOnNetworkError = false) {
   }
 }
 
-async function callGeminiGenerate(apiKey, modelName, parts, timeoutMs = 120000, externalController = null, expectJson = true) {
+async function callGeminiGenerate(apiKey, modelName, parts, timeoutMs = 60000, externalController = null, expectJson = true) {
   const baseUrl = getGeminiBaseUrl();
   const endpoint = `${baseUrl}/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
@@ -3045,7 +3153,7 @@ async function testGeminiKey() {
       targetModel = models[0];
     }
     msgEl.textContent = `Шаг 2/2: Тестовый запрос к ${targetModel}…`;
-    const resData = await callGeminiGenerate(keyInput, targetModel, [{ text: 'Ответь одним словом: OK' }], 25000, null, false);
+    const resData = await callGeminiGenerate(keyInput, targetModel, [{ text: 'Ответь одним словом: OK' }], 60000, null, false);
     const reply = (resData?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
     const sec = ((Date.now() - t0) / 1000).toFixed(1);
     msgEl.className = 'hint hint-ok';
@@ -3099,7 +3207,8 @@ function cancelActivePdfUpload() {
     activePdfAbort = null;
   }
 }
-
+// === КОНЕЦ ЧАСТИ 4 ===
+// === НАЧАЛО ЧАСТИ 5 ===
 async function processUploadedFile(file) {
   if (!file) return;
   const apiKey = normalizeApiKey(cloudCfg.geminiKey);
@@ -3187,7 +3296,7 @@ async function processUploadedFile(file) {
       elapsedTimer = setInterval(updateTimerText, 1000);
 
       try {
-        data = await callGeminiGenerate(apiKey, modelName, parts, 120000, activePdfAbort, true);
+        data = await callGeminiGenerate(apiKey, modelName, parts, 90000, activePdfAbort, true);
         usedModel = modelName;
         break;
       } catch (err) {
@@ -3783,27 +3892,55 @@ function resetDemoData() {
    11. INIT & GLOBAL LISTENERS
    ========================================================================== */
 function renderAll() {
-  renderWeek();
-  renderMonth();
-  renderSettings();
-  applyWeekViewMode();
+  try { renderWeek(); } catch (e) { console.error('renderWeek error:', e); }
+  try { renderMonth(); } catch (e) { console.error('renderMonth error:', e); }
+  try { renderSettings(); } catch (e) { console.error('renderSettings error:', e); }
+  try { applyWeekViewMode(); } catch (e) { console.error('applyWeekViewMode error:', e); }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+let appBooted = false;
+function bootApp() {
+  if (appBooted) return;
+  appBooted = true;
   try {
     loadState();
     setupDropzone();
     renderAll();
-    if (isCloudConfigured()) syncPull(false);
-    else setSyncStatus('', 'Локально');
   } catch (err) {
     console.error('Init error:', err);
-    appData = createInitialData();
-    currentWeekId = appData.weeks[0].id;
-    try { renderAll(); } catch (e) {}
-    showToast('Ошибка запуска: ' + (err && err.message ? err.message : err));
+    try {
+      appData = createInitialData();
+      currentWeekId = appData.weeks[0].id;
+      safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
+    } catch (e2) {
+      if (window.__showFatalBanner) window.__showFatalBanner('Критическая ошибка запуска', e2 && e2.message ? e2.message : String(e2));
+    }
+    showToast('Данные восстановлены после ошибки запуска');
   }
-});
+
+  // Strictly async background Firebase sync AFTER first local paint
+  setTimeout(() => {
+    try {
+      if (isCloudConfigured()) {
+        syncPull(false).catch((err) => {
+          console.error('Background sync error:', err);
+          setSyncStatus('error', 'Офлайн');
+        });
+      } else {
+        setSyncStatus('', 'Локально');
+      }
+    } catch (e) {
+      setSyncStatus('error', 'Офлайн');
+    }
+  }, 60);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootApp);
+} else {
+  bootApp();
+}
 
 window.addEventListener('resize', () => {
   if (!manualViewMode) applyWeekViewMode();
@@ -3819,19 +3956,20 @@ document.addEventListener('visibilitychange', () => {
   if (!isCloudConfigured()) return;
   if (document.visibilityState === 'hidden' && hasUnsyncedChanges) {
     clearTimeout(syncTimer);
-    syncPush(false, true);
+    syncPush(false, true).catch(() => {});
   } else if (document.visibilityState === 'visible') {
-    if (hasUnsyncedChanges) syncPush(false);
-    else syncPull(false);
+    if (hasUnsyncedChanges) syncPush(false).catch(() => {});
+    else syncPull(false).catch(() => {});
   }
 });
 
 window.addEventListener('pagehide', () => {
   if (isCloudConfigured() && hasUnsyncedChanges) {
     clearTimeout(syncTimer);
-    syncPush(false, true);
+    syncPush(false, true).catch(() => {});
   }
 });
 </script>
 </body>
 </html>
+<!-- === КОНЕЦ ЧАСТИ 5 (ФИНАЛ) === -->
