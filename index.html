@@ -2000,7 +2000,10 @@ function loadState() {
   if (!appData || !Array.isArray(appData.weeks) || !appData.weeks.length) {
     appData = createInitialData();
   }
-  currentWeekId = appData.weeks[1] ? appData.weeks[1].id : appData.weeks[0].id;
+  const savedWeekId = safeStorageGet('zhurnal_11ms_last_week');
+  currentWeekId = (savedWeekId && appData.weeks.some(w => w.id === savedWeekId))
+    ? savedWeekId
+    : appData.weeks[appData.weeks.length - 1].id;
 }
 
 function saveState(triggerSync = true) {
@@ -2440,6 +2443,7 @@ function selectWeek(id) {
 function renderWeek() {
   renderWeekSelect();
   const week = getCurrentWeek();
+  if (week && week.id) safeStorageSet('zhurnal_11ms_last_week', week.id);
   const tbody = document.getElementById('week-tbody');
   const cardsWrap = document.getElementById('week-cards-view');
 
@@ -3456,13 +3460,14 @@ function getAvailableMonths() {
 
 function renderMonthSelect() {
   const sel = document.getElementById('month-select');
-  const prev = sel.value;
+  const prev = sel.value || safeStorageGet('zhurnal_11ms_last_month');
   const months = getAvailableMonths();
   sel.innerHTML = months.map(mk => {
     const [y, m] = mk.split('-');
     return `<option value="${esc(mk)}">${MONTHS_RU[Number(m) - 1]} ${y}</option>`;
   }).join('');
-  sel.value = (prev && months.includes(prev)) ? prev : months[0];
+  sel.value = (prev && months.includes(prev)) ? prev : months[months.length - 1];
+  if (sel.value) safeStorageSet('zhurnal_11ms_last_month', sel.value);
 }
 
 function saveVedPrintPrefs() {
