@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Журнал 11 мс" />
   <title>Журнал старосты 11 мс</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M21 16h16l10 10v22a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 32h16M24 40h12' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=beGbRnkDE1YNECNtoeDRhZA8lrh8red2XplW0GobFIkTfHDwHsnjxAy6Vj7mYaDaIeJDBxtGhFv6OScsDyh0AWxFdshCRKxuDGrAj-cth4gNSfAPkakrZvoN91aeGwm9mOWHnTANbl5oBk8Q8LgaotvQUfN9qYaPmWqervPV3DqIDpJKaJUFy3Pxia3ECEOBULZDLDbkOb6RJwrTmQbhSHzAzJRLogQqZNE4N2ZsXhdA6pnKPfxnDqai8-BjOE7_tTdpP1dUiEJFD7SHfxpavyRiUZMBFx_rt52gqIqPYj2D9dohnxOyrMyvT5FKS65xt_uMYNcaYbf7YF1KkuPpZw" charset="UTF-8"></script><style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xzN5A74auMdnKW-_ZL7WtP0U8b0odRH-vb7doNmva_y9pdnE0qrDgz0M7J1NB9JoX7m2wbWx0ZFHd520Q3kAUuKA0fXFlDP16WaK6Gs7OXoQiF65OemZM21g2511sls6i4bYmPkT5L0g1oHwZ8O8kL8928hzz9BzJyFtCbxKnBFoPrOWHEUZQLX-HrMzBf59fjWnPXtbb_fCb-W0I6PeG6t9Mr8LCJUCDFxm-k1j8qi_bjEL2_bg0ad-101o2tEMdSUnQyZSnjSvMNUb1QH7Z_3yTpvhsvDb0uorLVBGuL8TQ4YmJ-tUwHZGUjhPMH04Cna90GlymbgXJPRc7PyDAA" charset="UTF-8"></script><style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
@@ -152,6 +152,7 @@
       display: flex;
       gap: 24px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .nav-tab {
       border: none;
@@ -431,7 +432,7 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.journal-table {
       width: 100%;
       border-collapse: collapse;
@@ -624,6 +625,7 @@
     /* Monthly Vedamasc Screen Table */
     .ved-table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface);
@@ -676,6 +678,7 @@
       width: 100%;
       max-width: 540px;
       max-height: 90vh;
+      max-height: 90dvh;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-lg);
@@ -691,7 +694,7 @@
     }
     .modal-title { font-weight: 700; font-size: 16px; margin: 0; }
     .modal-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
-    .modal-body { padding: 15px 18px; overflow-y: auto; flex: 1; }
+    .modal-body { padding: 15px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
     .modal-footer {
       padding: 12px 18px;
       border-top: 1px solid var(--border);
@@ -1201,6 +1204,9 @@
           <div style="font-weight:700;font-size:14.5px;color:var(--text);">Нажмите для выбора или перетащите сюда PDF / скриншот</div>
           <div id="pdf-upload-status" class="hint" style="margin-top:6px;">Поддерживаются файлы .pdf, .png, .jpg</div>
         </div>
+        <div id="pdf-cancel-wrap" style="display:none;margin-top:10px;text-align:center;">
+          <button class="btn btn-danger btn-sm" type="button" onclick="cancelActivePdfUpload()">Отменить распознавание</button>
+        </div>
       </div>
 
       <!-- Import Preview Card -->
@@ -1328,17 +1334,31 @@
           <span class="badge badge-blue" id="gemini-badge">Не задан</span>
         </div>
         <div class="form-grid">
-          <div class="field" style="margin-bottom:0;">
+          <div class="field">
             <label>Google AI Studio API Key (хранится только в твоём браузере)</label>
             <div class="input-with-btn">
               <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." autocomplete="off" />
               <button class="btn btn-sm" type="button" onclick="toggleApiKeyVisibility()" id="btn-toggle-key-vis" title="Показать или скрыть ключ">Показать</button>
             </div>
           </div>
+          <div class="field">
+            <label>Модель Gemini (для распознавания PDF)</label>
+            <select id="cfg-gemini-model">
+              <option value="auto">Автоподбор (рекомендуется)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (быстрая, без лишнего thinking)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (сверхбыстрая)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-flash-latest">gemini-flash-latest</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Прокси-адрес Gemini API (необязательно — оставь пустым для стандартного Google API)</label>
+          <input type="text" id="cfg-gemini-proxy" placeholder="https://generativelanguage.googleapis.com" autocomplete="off" />
         </div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn btn-teal" onclick="saveGeminiKeyOnly()">Сохранить ключ</button>
-          <button class="btn" onclick="testGeminiKey()">Проверить ключ</button>
+          <button class="btn" onclick="testGeminiKey()">Проверить ключ и связь</button>
           <span id="gemini-key-test-msg" class="hint" style="margin:0;"></span>
         </div>
       </div>
@@ -1823,7 +1843,7 @@ function sanitizeAppData(rawObj) {
    2. APP STATE & CLOUD SYNC
    ========================================================================== */
 let appData = null;
-let cloudCfg = { firebaseUrl: "", firebaseSecret: "", geminiKey: "" };
+let cloudCfg = { firebaseUrl: "", firebaseSecret: "", geminiKey: "", geminiModel: "auto", geminiBaseUrl: "" };
 let currentWeekId = null;
 let activeAbsLessonId = null;
 let editingLessonId = null;
@@ -1832,6 +1852,18 @@ let activeVedDayCtx = null;
 let syncTimer = null;
 let hasUnsyncedChanges = false;
 let manualViewMode = null; // null (auto), 'table', 'cards'
+let activePdfAbort = null;
+
+function safeStorageGet(key) {
+  try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+}
+
+function safeStorageSet(key, val) {
+  try {
+    if (window.localStorage) { window.localStorage.setItem(key, val); return true; }
+  } catch (e) {}
+  return false;
+}
 
 function normalizeApiKey(val) {
   return String(val || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
@@ -1841,15 +1873,28 @@ function normalizeFirebaseSecret(val) {
   return String(val || '').trim().replace(/^zhurnal_/i, '').replace(/[^a-zA-Z0-9_-]/g, '');
 }
 
+function normalizeGeminiBaseUrl(val) {
+  const clean = String(val || '').trim().replace(/\/+$/, '');
+  if (!clean) return '';
+  if (!/^https?:\/\//i.test(clean)) return 'https://' + clean;
+  return clean;
+}
+
+function getGeminiBaseUrl() {
+  return normalizeGeminiBaseUrl(cloudCfg.geminiBaseUrl) || 'https://generativelanguage.googleapis.com';
+}
+
 function loadState() {
   try {
-    const rawCfg = localStorage.getItem(CLOUD_CFG_KEY);
+    const rawCfg = safeStorageGet(CLOUD_CFG_KEY);
     if (rawCfg) {
       const parsed = JSON.parse(rawCfg);
       cloudCfg = {
         firebaseUrl: String(parsed.firebaseUrl || '').trim(),
         firebaseSecret: normalizeFirebaseSecret(parsed.firebaseSecret || ''),
-        geminiKey: normalizeApiKey(parsed.geminiKey || '')
+        geminiKey: normalizeApiKey(parsed.geminiKey || ''),
+        geminiModel: String(parsed.geminiModel || 'auto').trim() || 'auto',
+        geminiBaseUrl: normalizeGeminiBaseUrl(parsed.geminiBaseUrl || '')
       };
     }
   } catch (e) {}
@@ -1857,12 +1902,12 @@ function loadState() {
   checkMagicSetupHash();
 
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = safeStorageGet(STORAGE_KEY);
     if (raw) {
       appData = sanitizeAppData(JSON.parse(raw));
     } else {
       appData = createInitialData();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
     }
   } catch (e) {
     appData = createInitialData();
@@ -1873,10 +1918,8 @@ function loadState() {
 function saveState(triggerSync = true) {
   appData.updatedAt = Date.now();
   if (triggerSync) hasUnsyncedChanges = true;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-  } catch (e) {
-    showToast("Ошибка сохранения в память браузера");
+  if (!safeStorageSet(STORAGE_KEY, JSON.stringify(appData))) {
+    showToast("Ошибка сохранения в память браузера (возможно, включён приватный режим)");
   }
   if (triggerSync && isCloudConfigured()) {
     scheduleSyncPush();
@@ -1884,7 +1927,7 @@ function saveState(triggerSync = true) {
 }
 
 function saveCloudCfgLocal() {
-  try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (e) {}
+  safeStorageSet(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
 }
 
 function isCloudConfigured() {
@@ -1936,16 +1979,29 @@ function scheduleSyncPush() {
   syncTimer = setTimeout(() => syncPush(false), 900);
 }
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
-  const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), timeoutMs);
+async function fetchWithTimeout(url, options = {}, timeoutMs = 15000, externalController = null) {
+  const controller = externalController || new AbortController();
+  let timedOut = false;
+  const id = setTimeout(() => {
+    timedOut = true;
+    try { controller.abort(); } catch (e) {}
+  }, timeoutMs);
   try {
     return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
   } catch (err) {
     if (err && err.name === 'AbortError') {
-      throw new Error('Превышено время ожидания ответа сервера');
+      const errObj = new Error(
+        timedOut
+          ? `Превышено время ожидания ответа сервера (${Math.round(timeoutMs / 1000)} с)`
+          : 'Запрос отменён пользователем'
+      );
+      errObj.isTimeout = timedOut;
+      errObj.isCancelled = !timedOut;
+      throw errObj;
     }
-    throw err;
+    const netErr = new Error('Нет связи с сервером (проверьте интернет, VPN или блокировку антивируса): ' + (err && err.message ? err.message : 'Failed to fetch'));
+    netErr.isNetworkError = true;
+    throw netErr;
   } finally {
     clearTimeout(id);
   }
@@ -2018,7 +2074,7 @@ async function syncPull(forceOverwrite = false) {
     if (forceOverwrite || remoteTs > localTs) {
       appData = remote;
       hasUnsyncedChanges = false;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      safeStorageSet(STORAGE_KEY, JSON.stringify(appData));
       if (!appData.weeks.some(w => w.id === currentWeekId)) {
         currentWeekId = appData.weeks[appData.weeks.length - 1].id;
       }
@@ -2054,17 +2110,39 @@ function handleSyncPillClick() {
   }
 }
 
+function encodeBase64Utf8(str) {
+  if (typeof TextEncoder !== 'undefined') {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+function decodeBase64Utf8(b64) {
+  const bin = atob(b64);
+  if (typeof TextDecoder !== 'undefined') {
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  return decodeURIComponent(escape(bin));
+}
+
 function checkMagicSetupHash() {
   try {
     if (window.location.hash && window.location.hash.startsWith('#setup=')) {
       const encoded = window.location.hash.slice(7);
-      const jsonStr = decodeURIComponent(escape(atob(encoded)));
+      const jsonStr = decodeBase64Utf8(encoded);
       const parsed = JSON.parse(jsonStr);
       if (parsed.firebaseUrl) cloudCfg.firebaseUrl = String(parsed.firebaseUrl).trim();
       if (parsed.firebaseSecret !== undefined) cloudCfg.firebaseSecret = normalizeFirebaseSecret(parsed.firebaseSecret);
       if (parsed.geminiKey !== undefined) cloudCfg.geminiKey = normalizeApiKey(parsed.geminiKey);
+      if (parsed.geminiModel !== undefined) cloudCfg.geminiModel = String(parsed.geminiModel || 'auto').trim() || 'auto';
+      if (parsed.geminiBaseUrl !== undefined) cloudCfg.geminiBaseUrl = normalizeGeminiBaseUrl(parsed.geminiBaseUrl);
       saveCloudCfgLocal();
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
       setTimeout(() => showToast("Настройки облака и API применены автоматически!"), 300);
     }
   } catch (e) {}
@@ -2074,16 +2152,20 @@ function copyMagicSetupLink() {
   const urlVal = document.getElementById('cfg-firebase-url').value.trim();
   const secVal = normalizeFirebaseSecret(document.getElementById('cfg-firebase-secret').value);
   const gemVal = normalizeApiKey(document.getElementById('cfg-gemini-key').value);
+  const modelVal = document.getElementById('cfg-gemini-model').value || 'auto';
+  const proxyVal = normalizeGeminiBaseUrl(document.getElementById('cfg-gemini-proxy').value);
   if (!urlVal) { showToast("Сначала вставьте адрес базы Firebase"); return; }
   cloudCfg.firebaseUrl = urlVal;
   cloudCfg.firebaseSecret = secVal;
   cloudCfg.geminiKey = gemVal;
+  cloudCfg.geminiModel = modelVal;
+  cloudCfg.geminiBaseUrl = proxyVal;
   saveCloudCfgLocal();
   if (window.location.protocol === 'file:') {
     showToast("Ссылка настройки доступна, если журнал открыт по веб-адресу (например, GitHub Pages)");
     return;
   }
-  const payload = btoa(unescape(encodeURIComponent(JSON.stringify(cloudCfg))));
+  const payload = encodeBase64Utf8(JSON.stringify(cloudCfg));
   const baseUrl = window.location.origin + window.location.pathname;
   const magic = `${baseUrl}#setup=${payload}`;
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2128,7 +2210,7 @@ function switchTab(tabId) {
   document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
   if (tabId === 'month') renderMonth();
   if (tabId === 'settings') renderSettings();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  window.scrollTo(0, 0);
 }
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -2759,6 +2841,10 @@ async function loadPdfJsIfNeeded() {
       worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
     },
     {
+      lib: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+      worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
+    },
+    {
       lib: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js',
       worker: 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js'
     }
@@ -2769,63 +2855,125 @@ async function loadPdfJsIfNeeded() {
       await new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = c.lib;
-        s.onload = resolve;
-        s.onerror = reject;
+        s.async = true;
+        const timer = setTimeout(() => { s.remove(); reject(new Error('timeout')); }, 15000);
+        s.onload = () => { clearTimeout(timer); resolve(); };
+        s.onerror = () => { clearTimeout(timer); s.remove(); reject(new Error('load error')); };
         document.head.appendChild(s);
       });
       if (window.pdfjsLib) { loadedWorker = c.worker; break; }
     } catch (e) {}
   }
-  if (!window.pdfjsLib) throw new Error('Не удалось загрузить pdf.js (проверьте интернет)');
+  if (!window.pdfjsLib) throw new Error('Не удалось загрузить библиотеку pdf.js (проверьте доступ к интернету)');
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = loadedWorker;
   return window.pdfjsLib;
 }
 
-async function discoverGeminiModels(apiKey) {
-  const fallback = [
-    'gemini-2.5-flash',
-    'gemini-flash-latest',
-    'gemini-2.5-flash-lite',
-    'gemini-2.0-flash',
-    'gemini-2.0-flash-lite'
-  ];
-  const res = await fetchWithTimeout(
-    `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
-    { method: 'GET', cache: 'no-store' },
-    12000
-  );
-  if (!res.ok) {
-    let detail = 'HTTP ' + res.status;
-    try {
-      const j = await res.json();
-      if (j?.error?.message) detail += ': ' + j.error.message;
-    } catch (e) {}
-    if (res.status === 400 || res.status === 401 || res.status === 403) {
-      throw new Error(detail);
+const DEFAULT_GEMINI_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-flash-latest',
+  'gemini-2.0-flash',
+  'gemini-2.0-flash-lite'
+];
+
+async function discoverGeminiModels(apiKey, throwOnNetworkError = false) {
+  const baseUrl = getGeminiBaseUrl();
+  try {
+    const res = await fetchWithTimeout(
+      `${baseUrl}/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { method: 'GET', cache: 'no-store' },
+      20000
+    );
+    if (!res.ok) {
+      let detail = 'HTTP ' + res.status;
+      try {
+        const j = await res.json();
+        if (j?.error?.message) detail += ': ' + j.error.message;
+      } catch (e) {}
+      if (res.status === 400 || res.status === 401 || res.status === 403) {
+        throw new Error(detail);
+      }
+      return [...DEFAULT_GEMINI_MODELS];
     }
-    return fallback;
+    const json = await res.json();
+    const models = (json.models || [])
+      .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+      .map(m => String(m.name || '').replace(/^models\//, ''))
+      .filter(n => n.startsWith('gemini-') && !/(embedding|aqa|tts|imagen|veo|audio|robotics|computer-use|deep-research|thinking|live)/i.test(n));
+
+    if (!models.length) return [...DEFAULT_GEMINI_MODELS];
+
+    const score = (name) => {
+      let s = 0;
+      if (name.includes('flash')) s += 100;
+      if (name.includes('lite')) s -= 3;
+      if (name.includes('preview') || name.includes('exp')) s -= 15;
+      if (name.includes('latest')) s += 15;
+      if (name.includes('2.5')) s += 30;
+      if (name.includes('3.')) s += 25;
+      if (name.includes('2.0')) s += 10;
+      return s;
+    };
+    models.sort((a, b) => score(b) - score(a));
+    return [...new Set([...models.slice(0, 6), ...DEFAULT_GEMINI_MODELS])];
+  } catch (err) {
+    if (throwOnNetworkError || (err && !err.isTimeout && !err.isNetworkError)) {
+      throw err;
+    }
+    return [...DEFAULT_GEMINI_MODELS];
   }
-  const json = await res.json();
-  const models = (json.models || [])
-    .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-    .map(m => String(m.name || '').replace(/^models\//, ''))
-    .filter(n => n.startsWith('gemini-') && !/(embedding|aqa|tts|imagen|veo|audio|robotics|computer-use|deep-research|thinking|live)/i.test(n));
+}
 
-  if (!models.length) return fallback;
+async function callGeminiGenerate(apiKey, modelName, parts, timeoutMs = 120000, externalController = null, expectJson = true) {
+  const baseUrl = getGeminiBaseUrl();
+  const endpoint = `${baseUrl}/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-  const score = (name) => {
-    let s = 0;
-    if (name.includes('flash')) s += 100;
-    if (name.includes('lite')) s -= 5;
-    if (name.includes('preview') || name.includes('exp')) s -= 10;
-    if (name.includes('latest')) s += 15;
-    if (name.includes('2.5')) s += 30;
-    if (name.includes('3.')) s += 25;
-    if (name.includes('2.0')) s += 10;
-    return s;
+  const buildBody = (withThinkingZero) => {
+    const genCfg = { temperature: 0.1 };
+    if (expectJson) genCfg.responseMimeType = 'application/json';
+    // Disable thinking tokens on 2.5 Flash so table OCR finishes in ~5-10s instead of timing out!
+    if (withThinkingZero && /gemini-2\.5/i.test(modelName)) {
+      genCfg.thinkingConfig = { thinkingBudget: 0 };
+    }
+    return JSON.stringify({ contents: [{ parts }], generationConfig: genCfg });
   };
-  models.sort((a, b) => score(b) - score(a));
-  return [...new Set([...models.slice(0, 6), ...fallback])];
+
+  let resp = await fetchWithTimeout(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: buildBody(true)
+  }, timeoutMs, externalController);
+
+  // If a specific model rejects thinkingConfig with HTTP 400, retry once without thinkingConfig
+  if (resp.status === 400 && /gemini-2\.5/i.test(modelName)) {
+    const errText = await resp.text().catch(() => '');
+    if (/thinking/i.test(errText)) {
+      resp = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: buildBody(false)
+      }, timeoutMs, externalController);
+    } else {
+      let msg = 'HTTP 400';
+      try { const j = JSON.parse(errText); if (j?.error?.message) msg += ': ' + j.error.message; } catch (e) {}
+      const err = new Error(msg);
+      err.httpStatus = 400;
+      throw err;
+    }
+  }
+
+  if (!resp.ok) {
+    let errMsg = `HTTP ${resp.status}`;
+    try {
+      const errJson = await resp.json();
+      if (errJson?.error?.message) errMsg += `: ${errJson.error.message}`;
+    } catch (e) {}
+    const err = new Error(errMsg);
+    err.httpStatus = resp.status;
+    throw err;
+  }
+  return await resp.json();
 }
 
 function updateGeminiBadge() {
@@ -2854,18 +3002,25 @@ function toggleApiKeyVisibility() {
 
 function saveGeminiKeyOnly() {
   const key = normalizeApiKey(document.getElementById('cfg-gemini-key').value);
+  const model = document.getElementById('cfg-gemini-model').value || 'auto';
+  const proxy = normalizeGeminiBaseUrl(document.getElementById('cfg-gemini-proxy').value);
   cloudCfg.geminiKey = key;
+  cloudCfg.geminiModel = model;
+  cloudCfg.geminiBaseUrl = proxy;
   document.getElementById('cfg-gemini-key').value = key;
+  document.getElementById('cfg-gemini-proxy').value = proxy;
   saveCloudCfgLocal();
   updateGeminiBadge();
   const msgEl = document.getElementById('gemini-key-test-msg');
   msgEl.className = 'hint';
-  msgEl.textContent = key ? 'Ключ сохранён. Нажми «Проверить ключ» для теста.' : 'Ключ удалён.';
-  showToast(key ? 'Ключ Gemini API сохранён' : 'Ключ Gemini API очищен');
+  msgEl.textContent = key ? 'Ключ сохранён. Нажми «Проверить ключ и связь» для полного теста.' : 'Ключ удалён.';
+  showToast(key ? 'Настройки Gemini API сохранены' : 'Ключ Gemini API очищен');
 }
 
 async function testGeminiKey() {
   const keyInput = normalizeApiKey(document.getElementById('cfg-gemini-key').value);
+  const modelPref = document.getElementById('cfg-gemini-model').value || 'auto';
+  const proxyPref = normalizeGeminiBaseUrl(document.getElementById('cfg-gemini-proxy').value);
   const msgEl = document.getElementById('gemini-key-test-msg');
   if (!keyInput) {
     msgEl.className = 'hint hint-err';
@@ -2873,19 +3028,38 @@ async function testGeminiKey() {
     return;
   }
   cloudCfg.geminiKey = keyInput;
+  cloudCfg.geminiModel = modelPref;
+  cloudCfg.geminiBaseUrl = proxyPref;
   document.getElementById('cfg-gemini-key').value = keyInput;
+  document.getElementById('cfg-gemini-proxy').value = proxyPref;
   saveCloudCfgLocal();
   updateGeminiBadge();
+
   msgEl.className = 'hint';
-  msgEl.textContent = 'Проверка ключа…';
+  msgEl.textContent = 'Шаг 1/2: Проверка доступа к Google Gemini API…';
+  const t0 = Date.now();
   try {
-    const models = await discoverGeminiModels(keyInput);
+    let targetModel = modelPref !== 'auto' ? modelPref : '';
+    if (!targetModel) {
+      const models = await discoverGeminiModels(keyInput, true);
+      targetModel = models[0];
+    }
+    msgEl.textContent = `Шаг 2/2: Тестовый запрос к ${targetModel}…`;
+    const resData = await callGeminiGenerate(keyInput, targetModel, [{ text: 'Ответь одним словом: OK' }], 25000, null, false);
+    const reply = (resData?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    const sec = ((Date.now() - t0) / 1000).toFixed(1);
     msgEl.className = 'hint hint-ok';
-    msgEl.textContent = `Ключ работает! Выбрана модель: ${models[0]}`;
-    showToast('Ключ Gemini API проверен и сохранён');
+    msgEl.textContent = `Всё работает! Модель: ${targetModel}, ответ: «${reply || 'OK'}» (${sec} с)`;
+    showToast('Ключ и связь с Gemini API работают!');
   } catch (err) {
     msgEl.className = 'hint hint-err';
-    msgEl.textContent = 'Ошибка: ' + err.message;
+    let extra = '';
+    if (err.isTimeout || err.isNetworkError) {
+      extra = ' — Google Gemini API не отвечает из текущей сети. Включите VPN, укажите прокси-адрес выше или проверьте настройки HTTPS-сканирования антивируса.';
+    } else if (/location is not supported/i.test(err.message)) {
+      extra = ' — Регион не поддерживается Google AI Studio без VPN.';
+    }
+    msgEl.textContent = 'Ошибка: ' + err.message + extra;
   }
 }
 
@@ -2900,6 +3074,32 @@ function extractJsonObject(rawText) {
   throw new Error('Модель вернула некорректный JSON');
 }
 
+function compressImageDataUrl(dataUrl, maxDim = 1500, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * ratio));
+      canvas.height = Math.max(1, Math.round(img.height * ratio));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', quality).split(',')[1]);
+    };
+    img.onerror = () => reject(new Error('Не удалось прочитать изображение'));
+    img.src = dataUrl;
+  });
+}
+
+function cancelActivePdfUpload() {
+  if (activePdfAbort) {
+    try { activePdfAbort.abort(); } catch (e) {}
+    activePdfAbort = null;
+  }
+}
+
 async function processUploadedFile(file) {
   if (!file) return;
   const apiKey = normalizeApiKey(cloudCfg.geminiKey);
@@ -2907,23 +3107,37 @@ async function processUploadedFile(file) {
     showToast("Введите ключ Gemini API в «Настройках и группе» или вставьте расписание текстом выше");
     return;
   }
+  cancelActivePdfUpload();
   const statusEl = document.getElementById('pdf-upload-status');
+  const cancelWrap = document.getElementById('pdf-cancel-wrap');
+  let elapsedTimer = null;
+
   statusEl.className = 'hint';
   statusEl.textContent = 'Подготовка страниц…';
+  if (cancelWrap) cancelWrap.style.display = 'block';
+
   try {
     const imagesBase64 = [];
     if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+      statusEl.textContent = 'Загрузка обработчика PDF…';
       const pdfjs = await loadPdfJsIfNeeded();
       const buf = await file.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: buf }).promise;
       for (let p = 1; p <= pdf.numPages; p++) {
-        statusEl.textContent = `Обработка страницы ${p} из ${pdf.numPages}…`;
+        statusEl.textContent = `Подготовка страницы ${p} из ${pdf.numPages}…`;
         const page = await pdf.getPage(p);
-        const vp = page.getViewport({ scale: 1.8 });
+        const baseVp = page.getViewport({ scale: 1 });
+        // Cap longest side to 1500px: crisp table text + 2-3x smaller upload payload!
+        const smartScale = Math.min(1.6, 1500 / Math.max(baseVp.width, baseVp.height));
+        const vp = page.getViewport({ scale: smartScale });
         const canvas = document.createElement('canvas');
-        canvas.width = vp.width; canvas.height = vp.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-        imagesBase64.push(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]);
+        canvas.width = Math.round(vp.width);
+        canvas.height = Math.round(vp.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        imagesBase64.push(canvas.toDataURL('image/jpeg', 0.78).split(',')[1]);
       }
     } else {
       const dataUrl = await new Promise((res, rej) => {
@@ -2932,9 +3146,10 @@ async function processUploadedFile(file) {
         fr.onerror = rej;
         fr.readAsDataURL(file);
       });
-      imagesBase64.push(dataUrl.split(',')[1]);
+      imagesBase64.push(await compressImageDataUrl(dataUrl, 1500, 0.78));
     }
 
+    const payloadKb = Math.round(imagesBase64.reduce((s, b) => s + b.length * 0.75, 0) / 1024);
     const excludeExtras = document.getElementById('filter-extra-hours').checked;
     const promptText = `Извлеки расписание группы ${appData.settings.group || '11 мс'} с этих страниц в строгий JSON:
 {"label":"ДД.ММ.ГГГГ - ДД.ММ.ГГГГ","lessons":[{"date":"ДД.ММ.ГГГГ","subject":"Полное название","hours":2,"teacher":"Фамилия И.О.","group":"Вся группа"}]}
@@ -2948,34 +3163,50 @@ async function processUploadedFile(file) {
     const parts = [{ text: promptText }];
     imagesBase64.forEach(b64 => parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } }));
 
-    statusEl.textContent = 'Подбор доступной модели Gemini…';
-    const candidateModels = await discoverGeminiModels(apiKey);
+    let candidateModels;
+    if (cloudCfg.geminiModel && cloudCfg.geminiModel !== 'auto') {
+      candidateModels = [cloudCfg.geminiModel, ...DEFAULT_GEMINI_MODELS.filter(m => m !== cloudCfg.geminiModel)];
+    } else {
+      statusEl.textContent = `Подбор доступной модели Gemini (${imagesBase64.length} стр., ${payloadKb} КБ)…`;
+      candidateModels = await discoverGeminiModels(apiKey, false);
+    }
 
     let data = null;
     let usedModel = '';
     let lastError = 'Не удалось связаться с Gemini API';
 
     for (const modelName of candidateModels) {
-      statusEl.textContent = `Распознавание (${modelName})…`;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const resp = await fetchWithTimeout(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } })
-      }, 45000);
-      if (resp.ok) {
-        data = await resp.json();
+      const startedAt = Date.now();
+      activePdfAbort = new AbortController();
+      const updateTimerText = () => {
+        const sec = Math.floor((Date.now() - startedAt) / 1000);
+        statusEl.textContent = `Распознавание (${modelName})… ${sec} с • ${imagesBase64.length} стр., ${payloadKb} КБ`;
+      };
+      updateTimerText();
+      clearInterval(elapsedTimer);
+      elapsedTimer = setInterval(updateTimerText, 1000);
+
+      try {
+        data = await callGeminiGenerate(apiKey, modelName, parts, 120000, activePdfAbort, true);
         usedModel = modelName;
         break;
+      } catch (err) {
+        if (err.isCancelled) throw err;
+        lastError = `${modelName} -> ${err.message}`;
+        // Retry next model on 404 / 429 / 503
+        if (err.httpStatus === 404 || err.httpStatus === 429 || err.httpStatus === 503) {
+          continue;
+        }
+        // On timeout or network failure, stop immediately with clear network/VPN guidance
+        if (err.isTimeout || err.isNetworkError) {
+          throw new Error(err.message + '. Проверьте VPN, прокси Gemini API в настройках или вставьте расписание текстом выше.');
+        }
+        throw err;
+      } finally {
+        clearInterval(elapsedTimer);
+        elapsedTimer = null;
+        activePdfAbort = null;
       }
-      let errMsg = `HTTP ${resp.status}`;
-      try {
-        const errJson = await resp.json();
-        if (errJson?.error?.message) errMsg += `: ${errJson.error.message}`;
-      } catch (e) {}
-      lastError = `${modelName} -> ${errMsg}`;
-      if (resp.status === 404 || resp.status === 429 || resp.status === 503) continue;
-      throw new Error(errMsg);
     }
     if (!data) throw new Error(lastError);
 
@@ -3011,6 +3242,10 @@ async function processUploadedFile(file) {
     statusEl.className = 'hint hint-err';
     statusEl.textContent = 'Ошибка: ' + err.message;
     showToast("Ошибка чтения PDF: " + err.message);
+  } finally {
+    clearInterval(elapsedTimer);
+    activePdfAbort = null;
+    if (cancelWrap) cancelWrap.style.display = 'none';
   }
 }
 
@@ -3408,6 +3643,8 @@ function renderSettings() {
   document.getElementById('cfg-firebase-url').value = cloudCfg.firebaseUrl || '';
   document.getElementById('cfg-firebase-secret').value = cloudCfg.firebaseSecret || '';
   document.getElementById('cfg-gemini-key').value = cloudCfg.geminiKey || '';
+  document.getElementById('cfg-gemini-model').value = cloudCfg.geminiModel || 'auto';
+  document.getElementById('cfg-gemini-proxy').value = cloudCfg.geminiBaseUrl || '';
   updateGeminiBadge();
 
   document.getElementById('cfg-group').value = appData.settings.group || '';
@@ -3553,11 +3790,19 @@ function renderAll() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  loadState();
-  setupDropzone();
-  renderAll();
-  if (isCloudConfigured()) syncPull(false);
-  else setSyncStatus('', 'Локально');
+  try {
+    loadState();
+    setupDropzone();
+    renderAll();
+    if (isCloudConfigured()) syncPull(false);
+    else setSyncStatus('', 'Локально');
+  } catch (err) {
+    console.error('Init error:', err);
+    appData = createInitialData();
+    currentWeekId = appData.weeks[0].id;
+    try { renderAll(); } catch (e) {}
+    showToast('Ошибка запуска: ' + (err && err.message ? err.message : err));
+  }
 });
 
 window.addEventListener('resize', () => {
