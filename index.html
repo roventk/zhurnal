@@ -1206,14 +1206,25 @@
             </label>
             <span id="week-stats-text" style="font-size:12.5px;color:var(--text-muted);"></span>
           </div>
-          <button class="btn btn-teal" onclick="printWeekly()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9"/>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-              <rect x="6" y="14" width="12" height="8"/>
-            </svg>
-            Печать недели (A4)
-          </button>
+         <div class="control-group">
+            <button class="btn btn-teal" onclick="printWeekly()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              PDF за неделю (A4)
+            </button>
+            <button class="btn btn-pill-blue" onclick="openPeriodPrintModal()" style="padding:9px 15px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              PDF за период (A4)
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1656,6 +1667,35 @@
     </div>
   </div>
 
+  <!-- MODAL: PERIOD PRINT -->
+  <div class="modal-backdrop" id="modal-period-print" onclick="if(event.target===this) closeModal('modal-period-print')">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Журнал за период (единый PDF)</h3>
+          <div class="modal-sub">Отметь нужные недели и при необходимости настрой их порядок стрелками ▲ ▼</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-period-print')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <div class="control-group">
+            <button class="btn btn-sm" type="button" onclick="setAllPeriodWeeks(true)">Выбрать все</button>
+            <button class="btn btn-sm" type="button" onclick="setAllPeriodWeeks(false)">Снять все</button>
+          </div>
+          <span id="period-print-summary" class="hint" style="margin:0;"></span>
+        </div>
+        <div id="period-weeks-list"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="hint" style="margin:0;">В окне печати выбери «Сохранить как PDF»</span>
+        <div class="control-group">
+          <button class="btn" onclick="closeModal('modal-period-print')">Отмена</button>
+          <button class="btn btn-teal" onclick="printSelectedPeriod()">Сделать PDF (A4)</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- PRINT AREA -->
   <div id="print-area"></div>
 
@@ -3616,9 +3656,22 @@ function triggerBrowserPrint() {
   catch (e) { alert("Браузер заблокировал печать. Откройте файл журнала напрямую в обычной вкладке браузера."); }
 }
 
-function printWeekly() {
-  const week = getCurrentWeek();
-  if (!week || !week.lessons.length) { showToast("На этой неделе нет пар для печати"); return; }
+let periodPrintState = [];
+
+function getWeekChronoTime(w) {
+  if (typeof getWeekSortTime === 'function') return getWeekSortTime(w);
+  const m = String(w.label || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if (m) return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+  const firstLesson = (w.lessons || []).find(l => l && l.date);
+  if (firstLesson) {
+    const m2 = String(firstLesson.date).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+    if (m2) return new Date(Number(m2[3]), Number(m2[2]) - 1, Number(m2[1])).getTime();
+  }
+  return Number.MAX_SAFE_INTEGER;
+}
+
+function printLessonsTable(lessons, subtitleText, filePeriodTag) {
+  if (!lessons || !lessons.length) { showToast("В выбранном периоде нет пар для печати"); return; }
 
   const leftMargin = appData.settings.bindingMargin === '10' ? '10mm' : '16mm';
   document.getElementById('dynamic-page-style').textContent =
@@ -3627,7 +3680,7 @@ function printWeekly() {
   const showHeader = appData.settings.printHeader !== 'no';
 
   const dayBlocks = [];
-  week.lessons.forEach(l => {
+  lessons.forEach(l => {
     if (!dayBlocks.length || dayBlocks[dayBlocks.length - 1].date !== l.date) {
       dayBlocks.push({ date: l.date, items: [l] });
     } else {
@@ -3658,7 +3711,7 @@ function printWeekly() {
       ${showHeader ? `
         <div class="print-header-weekly">
           <h1>Учёт посещаемости учебных занятий — группа ${esc(appData.settings.group || '11 мс')}</h1>
-          <p>Неделя: ${esc(week.label)}</p>
+          <p>${esc(subtitleText)}</p>
         </div>
       ` : ''}
       <table class="print-weekly-table">
@@ -3676,7 +3729,107 @@ function printWeekly() {
       </table>
     </div>
   `;
-  setTimeout(triggerBrowserPrint, 80);
+
+  const prevTitle = document.title;
+  if (filePeriodTag) {
+    document.title = `Журнал ${appData.settings.group || '11 мс'} (${filePeriodTag})`;
+  }
+  setTimeout(() => {
+    triggerBrowserPrint();
+    setTimeout(() => { document.title = prevTitle; }, 500);
+  }, 80);
+}
+
+function printWeekly() {
+  const week = getCurrentWeek();
+  if (!week || !week.lessons.length) { showToast("На этой неделе нет пар для печати"); return; }
+  printLessonsTable(week.lessons, `Неделя: ${week.label}`, week.label);
+}
+
+function openPeriodPrintModal() {
+  const sorted = [...appData.weeks].sort((a, b) => getWeekChronoTime(a) - getWeekChronoTime(b));
+  periodPrintState = sorted.map(w => ({ id: w.id, checked: true }));
+  renderPeriodPrintList();
+  openModal('modal-period-print');
+}
+
+function renderPeriodPrintList() {
+  const container = document.getElementById('period-weeks-list');
+  const summaryEl = document.getElementById('period-print-summary');
+  const byId = new Map(appData.weeks.map(w => [w.id, w]));
+  periodPrintState = periodPrintState.filter(item => byId.has(item.id));
+
+  let selWeeks = 0;
+  let selLessons = 0;
+  container.innerHTML = periodPrintState.map((item, idx) => {
+    const w = byId.get(item.id);
+    const count = (w.lessons || []).length;
+    if (item.checked) { selWeeks++; selLessons += count; }
+    return `
+      <div class="student-row ${item.checked ? 'is-absent-U' : ''}" style="padding:8px 12px;">
+        <label class="checkbox-label" style="flex:1;font-weight:700;margin:0;">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePeriodWeek(${idx}, this.checked)" />
+          <span>${esc(w.label)}</span>
+          <span class="badge" style="margin-left:4px;">${count} пар</span>
+        </label>
+        <div class="row-actions">
+          <button class="icon-act" type="button" onclick="movePeriodWeek(${idx}, -1)" title="Выше" ${idx === 0 ? 'disabled' : ''}>▲</button>
+          <button class="icon-act" type="button" onclick="movePeriodWeek(${idx}, 1)" title="Ниже" ${idx === periodPrintState.length - 1 ? 'disabled' : ''}>▼</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  summaryEl.textContent = selWeeks ? `Выбрано: ${selWeeks} нед. (${selLessons} пар)` : 'Ничего не выбрано';
+}
+
+function togglePeriodWeek(idx, checked) {
+  if (periodPrintState[idx]) periodPrintState[idx].checked = Boolean(checked);
+  renderPeriodPrintList();
+}
+
+function movePeriodWeek(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= periodPrintState.length) return;
+  [periodPrintState[idx], periodPrintState[target]] = [periodPrintState[target], periodPrintState[idx]];
+  renderPeriodPrintList();
+}
+
+function setAllPeriodWeeks(checked) {
+  periodPrintState.forEach(item => { item.checked = Boolean(checked); });
+  renderPeriodPrintList();
+}
+
+function printSelectedPeriod() {
+  const byId = new Map(appData.weeks.map(w => [w.id, w]));
+  const selectedWeeks = periodPrintState
+    .filter(item => item.checked && byId.has(item.id))
+    .map(item => byId.get(item.id));
+
+  if (!selectedWeeks.length) { showToast("Выберите хотя бы одну неделю"); return; }
+
+  const allLessons = [];
+  selectedWeeks.forEach(w => {
+    (w.lessons || []).forEach(l => allLessons.push(l));
+  });
+  if (!allLessons.length) { showToast("В выбранных неделях нет пар"); return; }
+
+  let subtitleText;
+  let periodTag;
+  if (selectedWeeks.length === 1) {
+    periodTag = selectedWeeks[0].label;
+    subtitleText = `Неделя: ${periodTag}`;
+  } else {
+    const firstDates = String(selectedWeeks[0].label || '').match(/\d{1,2}\.\d{1,2}\.\d{4}/g);
+    const lastDates = String(selectedWeeks[selectedWeeks.length - 1].label || '').match(/\d{1,2}\.\d{1,2}\.\d{4}/g);
+    const startStr = (firstDates && firstDates[0]) || allLessons[0].date || selectedWeeks[0].label;
+    const endStr = (lastDates && lastDates[lastDates.length - 1]) || allLessons[allLessons.length - 1].date || selectedWeeks[selectedWeeks.length - 1].label;
+    periodTag = `${startStr} - ${endStr}`;
+    subtitleText = `Период: ${periodTag}`;
+  }
+
+  closeModal('modal-period-print');
+  printLessonsTable(allLessons, subtitleText, periodTag);
 }
 
 function printMonthly() {
