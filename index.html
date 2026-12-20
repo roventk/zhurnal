@@ -3694,7 +3694,7 @@ function printLessonsTable(lessons, subtitleText, filePeriodTag) {
       const absStr = absNames.length ? absNames.join(', ') : '—';
       return `
         <tr>
-          <td class="col-date">${idx === 0 ? esc(l.date) : ''}</td>
+          ${idx === 0 ? '<td class="col-date" rowspan="' + block.items.length + '">' + esc(l.date) + '</td>' : ''}
           <td class="col-subj">${esc(l.subject)}</td>
           <td class="col-hrs">${esc(l.hours)}</td>
           <td class="col-tchr">${esc(l.teacher)}</td>
