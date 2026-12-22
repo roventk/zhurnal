@@ -2467,17 +2467,21 @@ function getWeekSortTime(w) {
   return Number.MAX_SAFE_INTEGER;
 }
 
-function renderWeekSelect() {
-  appData.weeks.sort((a, b) => getWeekSortTime(a) - getWeekSortTime(b));
-  const sel = document.getElementById('week-select');
-  sel.innerHTML = appData.weeks.map(w =>
-    `<option value="${esc(w.id)}" ${w.id === currentWeekId ? 'selected' : ''}>${esc(w.label)} (${w.lessons.length} пар)</option>`
-  ).join('');
+function parseAbsEntry(val, lessonHours) {
+  if (!val) return null;
+  const full = Math.max(1, Number(lessonHours) || 1);
+  const [r, h] = String(val).split(':');
+  const reason = (r === 'N') ? 'N' : 'U';
+  const parsedH = h ? Number(h) : full;
+  const hours = (parsedH > 0 && parsedH < full) ? parsedH : full;
+  return { reason, hours, isPartial: hours < full };
 }
 
-function selectWeek(id) {
-  currentWeekId = id;
-  renderWeek();
+function encodeAbsEntry(reason, hours, lessonHours) {
+  if (!reason) return null;
+  const full = Math.max(1, Number(lessonHours) || 1);
+  const h = Number(hours);
+  return (h > 0 && h < full) ? `${reason}:${h}` : reason;
 }
 
 function renderWeek() {
@@ -2507,18 +2511,22 @@ function renderWeek() {
   week.lessons.forEach((l, idx) => {
     totalHours += Number(l.hours) || 0;
     const absEntries = Object.entries(l.absences || {});
-    absEntries.forEach(([, reason]) => {
-      totalAbsHours += Number(l.hours) || 0;
-      if (reason === 'N') totalUnexcused += Number(l.hours) || 0;
+    absEntries.forEach(([, rawVal]) => {
+      const info = parseAbsEntry(rawVal, l.hours);
+      if (!info) return;
+      totalAbsHours += info.hours;
+      if (info.reason === 'N') totalUnexcused += info.hours;
     });
 
     const isNewDay = l.date !== lastDate;
     lastDate = l.date;
 
     const absChipsHtml = absEntries.length
-      ? `<div class="abs-chips">${absEntries.map(([st, r]) =>
-          `<span class="abs-chip type-${r === 'N' ? 'N' : 'U'}">${esc(st)} <span class="r-tag">${r === 'N' ? 'Н' : 'У'}</span></span>`
-        ).join('')}</div>`
+      ? `<div class="abs-chips">${absEntries.map(([st, rawVal]) => {
+          const info = parseAbsEntry(rawVal, l.hours);
+          const hTag = info.isPartial ? ` ${info.hours}ч` : '';
+          return `<span class="abs-chip type-${info.reason === 'N' ? 'N' : 'U'}">${esc(st)} <span class="r-tag">${info.reason === 'N' ? 'Н' : 'У'}${hTag}</span></span>`;
+        }).join('')}</div>`
       : `<span class="abs-empty">—</span>`;
 
     rowsHtml += `
@@ -2558,9 +2566,11 @@ function renderWeek() {
     lessons.forEach(l => {
       const absEntries = Object.entries(l.absences || {});
       const absChipsHtml = absEntries.length
-        ? `<div class="abs-chips">${absEntries.map(([st, r]) =>
-            `<span class="abs-chip type-${r === 'N' ? 'N' : 'U'}">${esc(st)} <span class="r-tag">${r === 'N' ? 'Н' : 'У'}</span></span>`
-          ).join('')}</div>`
+        ? `<div class="abs-chips">${absEntries.map(([st, rawVal]) => {
+            const info = parseAbsEntry(rawVal, l.hours);
+            const hTag = info.isPartial ? ` ${info.hours}ч` : '';
+            return `<span class="abs-chip type-${info.reason === 'N' ? 'N' : 'U'}">${esc(st)} <span class="r-tag">${info.reason === 'N' ? 'Н' : 'У'}${hTag}</span></span>`;
+          }).join('')}</div>`
         : `<span class="abs-empty" style="padding:0;">Нажмите, чтобы отметить отсутствующих (—)</span>`;
 
       cardsHtml += `
@@ -2627,18 +2637,26 @@ function renderAbsPickerList() {
   }
 
   container.innerHTML = combined.map(st => {
-    const reason = (lesson.absences && lesson.absences[st]) || null;
+    const rawVal = (lesson.absences && lesson.absences[st]) || null;
+    const info = parseAbsEntry(rawVal, lesson.hours);
+    const reason = info ? info.reason : null;
     const rowCls = reason === 'U' ? 'is-absent-U' : (reason === 'N' ? 'is-absent-N' : '');
+    const hoursBtnHtml = (reason && Number(lesson.hours) > 1)
+      ? `<button class="btn btn-sm" type="button" style="padding:4px 8px;min-width:44px;border-color:${info.isPartial ? '#f59e0b' : 'var(--border-strong)'};background:${info.isPartial ? '#fef3c7' : 'var(--surface)'};color:${info.isPartial ? '#92400e' : 'var(--text-secondary)'};" onclick="cycleStudentAbsHours('${escJs(st)}')" title="Нажмите, чтобы переключить кол-во пропущенных часов">${info.hours} ч</button>`
+      : '';
     return `
       <div class="student-row ${rowCls}">
         <button class="student-name-btn" onclick="cycleStudentAbs('${escJs(st)}')">
           <span class="status-dot"></span>
           <span>${esc(st)}</span>
         </button>
-        <div class="reason-toggle">
-          <button class="reason-btn ${!reason ? 'active-P' : ''}" onclick="setStudentAbs('${escJs(st)}', null)">Есть</button>
-          <button class="reason-btn ${reason === 'U' ? 'active-U' : ''}" onclick="setStudentAbs('${escJs(st)}', 'U')">У</button>
-          <button class="reason-btn ${reason === 'N' ? 'active-N' : ''}" onclick="setStudentAbs('${escJs(st)}', 'N')">Н</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          ${hoursBtnHtml}
+          <div class="reason-toggle">
+            <button class="reason-btn ${!reason ? 'active-P' : ''}" onclick="setStudentAbs('${escJs(st)}', null)">Есть</button>
+            <button class="reason-btn ${reason === 'U' ? 'active-U' : ''}" onclick="setStudentAbs('${escJs(st)}', 'U')">У</button>
+            <button class="reason-btn ${reason === 'N' ? 'active-N' : ''}" onclick="setStudentAbs('${escJs(st)}', 'N')">Н</button>
+          </div>
         </div>
       </div>
     `;
@@ -2650,9 +2668,9 @@ function cycleStudentAbs(student) {
   const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
   if (!lesson) return;
   if (!lesson.absences) lesson.absences = {};
-  const cur = lesson.absences[student] || null;
-  if (!cur) lesson.absences[student] = 'U';
-  else if (cur === 'U') lesson.absences[student] = 'N';
+  const info = parseAbsEntry(lesson.absences[student], lesson.hours);
+  if (!info) lesson.absences[student] = 'U';
+  else if (info.reason === 'U') lesson.absences[student] = encodeAbsEntry('N', info.hours, lesson.hours);
   else delete lesson.absences[student];
   saveState();
   renderAbsPickerList();
@@ -2664,8 +2682,27 @@ function setStudentAbs(student, reason) {
   const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
   if (!lesson) return;
   if (!lesson.absences) lesson.absences = {};
-  if (!reason) delete lesson.absences[student];
-  else lesson.absences[student] = reason;
+  if (!reason) {
+    delete lesson.absences[student];
+  } else {
+    const prev = parseAbsEntry(lesson.absences[student], lesson.hours);
+    const hrs = prev ? prev.hours : lesson.hours;
+    lesson.absences[student] = encodeAbsEntry(reason, hrs, lesson.hours);
+  }
+  saveState();
+  renderAbsPickerList();
+  renderWeek();
+}
+
+function cycleStudentAbsHours(student) {
+  const week = getCurrentWeek();
+  const lesson = week.lessons.find(l => l.id === activeAbsLessonId);
+  if (!lesson || !lesson.absences || !lesson.absences[student]) return;
+  const full = Math.max(1, Number(lesson.hours) || 1);
+  if (full <= 1) return;
+  const info = parseAbsEntry(lesson.absences[student], full);
+  const nextHours = info.hours > 1 ? info.hours - 1 : full;
+  lesson.absences[student] = encodeAbsEntry(info.reason, nextHours, full);
   saveState();
   renderAbsPickerList();
   renderWeek();
@@ -2696,10 +2733,13 @@ function copyAbsToWholeDay() {
       const allowed = new Set(getStudentsForSubgroup(l.subgroup));
       if (!l.absences) l.absences = {};
       let touched = false;
-      entries.forEach(([st, reason]) => {
+      entries.forEach(([st, rawVal]) => {
         if (allowed.has(st)) {
-          l.absences[st] = reason;
-          touched = true;
+          const info = parseAbsEntry(rawVal, source.hours);
+          if (info) {
+            l.absences[st] = info.reason;
+            touched = true;
+          }
         }
       });
       if (touched) updatedCount++;
@@ -2709,7 +2749,6 @@ function copyAbsToWholeDay() {
   renderWeek();
   showToast(`Скопировано на ${updatedCount} др. пар(ы) этого дня (с учётом подгрупп)`);
 }
-
 /* ==========================================================================
    6. LESSON & WEEK CRUD
    ========================================================================== */
@@ -3525,15 +3564,17 @@ function buildMonthlyReport(monthKey) {
       const m = String(l.date || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
       if (!m || m[3] !== yearStr || m[2] !== monthStr) return;
       const day = Number(m[1]);
-      const hrs = Number(l.hours) || 0;
-      Object.entries(l.absences || {}).forEach(([st, reason]) => {
+      Object.entries(l.absences || {}).forEach(([st, rawVal]) => {
+        const info = parseAbsEntry(rawVal, l.hours);
+        if (!info) return;
+        const hrs = info.hours;
         if (!map[st]) map[st] = { student: st, days: {}, total: 0, U: 0, N: 0 };
         if (!map[st].days[day]) map[st].days[day] = { total: 0, U: 0, N: 0, items: [] };
         map[st].days[day].total += hrs;
-        if (reason === 'N') { map[st].days[day].N += hrs; map[st].N += hrs; }
+        if (info.reason === 'N') { map[st].days[day].N += hrs; map[st].N += hrs; }
         else { map[st].days[day].U += hrs; map[st].U += hrs; }
         map[st].total += hrs;
-        map[st].days[day].items.push({ weekId: w.id, lesson: l, reason });
+        map[st].days[day].items.push({ weekId: w.id, lesson: l, reason: info.reason, hours: hrs, isPartial: info.isPartial });
       });
     });
   });
@@ -3612,7 +3653,7 @@ function openVedDayModal(student, monthKey, day) {
     <div class="student-row ${item.reason === 'N' ? 'is-absent-N' : 'is-absent-U'}">
       <div style="flex:1;">
         <div style="font-weight:700;font-size:13.5px;">${esc(item.lesson.subject)}</div>
-        <div class="hint" style="margin:0;">${esc(item.lesson.hours)} ч. • ${esc(item.lesson.teacher)}</div>
+        <div class="hint" style="margin:0;">${item.isPartial ? `${esc(item.hours)} из ${esc(item.lesson.hours)}` : esc(item.hours)} ч. • ${esc(item.lesson.teacher)}</div>
       </div>
       <div class="reason-toggle">
         <button class="reason-btn ${item.reason === 'U' ? 'active-U' : ''}" onclick="toggleVedLessonReason('${escJs(item.weekId)}','${escJs(item.lesson.id)}','${escJs(student)}','U')">У</button>
@@ -3627,7 +3668,8 @@ function toggleVedLessonReason(weekId, lessonId, student, reason) {
   const w = appData.weeks.find(x => x.id === weekId);
   const l = w && w.lessons.find(x => x.id === lessonId);
   if (!l || !l.absences) return;
-  l.absences[student] = reason;
+  const prev = parseAbsEntry(l.absences[student], l.hours);
+  l.absences[student] = encodeAbsEntry(reason, prev ? prev.hours : l.hours, l.hours);
   saveState();
   renderMonth();
   renderWeek();
@@ -3641,13 +3683,14 @@ function setStudentDayReason(reason) {
   const row = rep.rows.find(r => r.student === student);
   const cell = row && row.days[day];
   if (!cell) return;
-  cell.items.forEach(item => { item.lesson.absences[student] = reason; });
+  cell.items.forEach(item => {
+    item.lesson.absences[student] = encodeAbsEntry(reason, item.hours, item.lesson.hours);
+  });
   saveState();
   renderMonth();
   renderWeek();
   openVedDayModal(student, monthKey, day);
 }
-
 /* ==========================================================================
    9. PRINTING (WEEKLY A4 WITHOUT DAY SPLITS + 1-PAGE A4 VEDAMASC)
    ========================================================================== */
@@ -3690,7 +3733,11 @@ function printLessonsTable(lessons, subtitleText, filePeriodTag) {
 
   const tbodiesHtml = dayBlocks.map(block => {
     const rows = block.items.map((l, idx) => {
-      const absNames = Object.keys(l.absences || {}).map(formatPrintStudentName);
+      const absNames = Object.entries(l.absences || {}).map(([st, rawVal]) => {
+     const name = formatPrintStudentName(st);
+     const info = parseAbsEntry(rawVal, l.hours);
+     return (info && info.isPartial) ? `${name} (${info.hours} ч.)` : name;
+   });
       const absStr = absNames.length ? absNames.join(', ') : '—';
       return `
         <tr>
